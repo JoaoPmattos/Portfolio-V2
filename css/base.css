@@ -254,7 +254,7 @@ body.light-theme .aurora-bg span {
     transform: scale(1.04);
 }
 
-.nome:hover h1 {
+.nome:hover .nome-txt {
     color: var(--accent);
 }
 
@@ -262,7 +262,10 @@ body.light-theme .aurora-bg span {
     transform: scale(0.98);
 }
 
-.nome h1 {
+.nome .nome-txt {
+    display: block;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
     font-size: 1.35rem;
     letter-spacing: 0.02em;
     transition: color 0.3s ease;
@@ -276,7 +279,8 @@ body.light-theme .aurora-bg span {
     gap: 1.75rem;
 }
 
-.about h1 {
+.about .nav-item {
+    display: block;
     font-size: 0.85rem;
     font-family: "Poppins", sans-serif;
     font-weight: 600;
@@ -284,7 +288,7 @@ body.light-theme .aurora-bg span {
     text-transform: uppercase;
 }
 
-.about h1 a {
+.about .nav-item a {
     position: relative;
     display: inline-block;
     text-decoration: none;
@@ -294,7 +298,7 @@ body.light-theme .aurora-bg span {
     transition: color 0.3s ease;
 }
 
-.about h1 a::after {
+.about .nav-item a::after {
     content: "";
     position: absolute;
     left: 0;
@@ -306,13 +310,13 @@ body.light-theme .aurora-bg span {
     transition: width 0.3s ease;
 }
 
-.about h1:hover a,
-.about h1.active a {
+.about .nav-item:hover a,
+.about .nav-item.active a {
     color: var(--text-color);
 }
 
-.about h1:hover a::after,
-.about h1.active a::after {
+.about .nav-item:hover a::after,
+.about .nav-item.active a::after {
     width: 100%;
 }
 
@@ -338,7 +342,7 @@ body.light-theme .aurora-bg span {
     transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-.language-toggle h1 {
+#lang-text {
     font-family: "Poppins", sans-serif;
     font-size: 0.9rem;
     font-weight: 700;
@@ -639,7 +643,7 @@ body.light-theme .darkmode:hover {
         order: 1;
     }
 
-    .nome h1 {
+    .nome .nome-txt {
         font-size: 1.15rem;
     }
 
@@ -675,5 +679,97 @@ body.light-theme .darkmode:hover {
 
     .header {
         padding: 0.85rem;
+    }
+}
+
+/* ---------- Rodapé (todas as páginas) ---------- */
+.site-footer {
+    position: relative;
+    z-index: 1;
+    max-width: 72rem;
+    margin: 3rem auto 0;
+    padding: 1.75rem 1.5rem 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.footer-brand {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.3rem;
+    color: var(--text-color);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    font-size: 0.75rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+}
+
+.footer-social {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.footer-social a {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-social a:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+.footer-social img {
+    width: 1rem;
+    height: 1rem;
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+}
+
+body.light-theme .footer-social img {
+    filter: brightness(0);
+    opacity: 0.75;
+}
+
+.footer-note {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.78rem;
+}
+
+@media (max-width: 40em) {
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
     }
 }

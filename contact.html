@@ -37,32 +37,32 @@
     <div class="background-header">
         <div class="header">
             <a href="index.html" class="nome">
-                <h1>João Pedro</h1>
+                <span class="nome-txt">João Pedro</span>
             </a>
 
-            <div class="about">
-                <h1 class="About">
+            <nav class="about" aria-label="Menu">
+                <span class="nav-item About">
                     <a href="about.html">
                         <span class="lang-en">About</span>
                         <span class="lang-pt" style="display: none;">Sobre</span>
                     </a>
-                </h1>
-                <h1 class="Works">
+                </span>
+                <span class="nav-item Works">
                     <a href="works.html">
                         <span class="lang-en">Works</span>
                         <span class="lang-pt" style="display: none;">Trabalhos</span>
                     </a>
-                </h1>
-                <h1 class="Contact active"> <a href="contact.html">
+                </span>
+                <span class="nav-item Contact active"> <a href="contact.html">
                         <span class="lang-en">Contact</span>
                         <span class="lang-pt" style="display: none;">Contato</span>
                     </a>
-                </h1>
-            </div>
+                </span>
+            </nav>
 
             <div class="actions-container">
                 <div class="language-toggle">
-                    <h1 id="lang-text">BR</h1>
+                    <span id="lang-text">BR</span>
                 </div>
                 <div class="darkmode">
                     <img class="lua" id="theme-icon" src="./icons/moon.svg" alt="">
@@ -98,6 +98,19 @@
                 </div>
             </div>
 
+            <div class="contact-direct">
+                <div class="email-box">
+                    <a href="mailto:joaopedro272004@hotmail.com" class="email-address">joaopedro272004<wbr>@hotmail.com</a>
+                    <button type="button" class="copy-email" data-email="joaopedro272004@hotmail.com">
+                        <span class="lang-en">Copy</span>
+                        <span class="lang-pt" style="display: none;">Copiar</span>
+                    </button>
+                </div>
+                <p class="copy-feedback" role="status" aria-live="polite"></p>
+                <a href="./src/cv/Resume-Joao-Pedro.pdf" download class="btn-pill lang-en">Download CV <span aria-hidden="true">&darr;</span></a>
+                <a href="./src/cv/Curriculo-Joao-Pedro.pdf" download class="btn-pill lang-pt" style="display: none;">Baixar currículo <span aria-hidden="true">&darr;</span></a>
+            </div>
+
             <div class="textoSocial">
                 <p>
                     <span class="lang-en">Check my Socials</span>
@@ -125,7 +138,7 @@
                     <span class="icon-label">GitHub</span>
                 </div>
                 <div class="icon-group">
-                    <a href="https://www.linkedin.com/in/jo%C3%A3opereiraa/" target="_blank" class="icon-link">
+                    <a href="https://www.linkedin.com/in/joaopmattosdev/" target="_blank" class="icon-link">
                         <img src="./icons/linkedin.svg" alt="LinkedIn" class="contact-icon">
                     </a>
                     <span class="icon-label">LinkedIn</span>
@@ -134,7 +147,54 @@
         </div>
     </div>
 
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="index.html" class="footer-brand">João Pedro</a>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="about.html"><span class="lang-en">About</span><span class="lang-pt" style="display: none;">Sobre</span></a>
+                <a href="works.html"><span class="lang-en">Works</span><span class="lang-pt" style="display: none;">Trabalhos</span></a>
+                <a href="contact.html"><span class="lang-en">Contact</span><span class="lang-pt" style="display: none;">Contato</span></a>
+            </nav>
+            <div class="footer-social">
+                <a href="https://github.com/JoaoPmattos" target="_blank" rel="noopener" aria-label="GitHub"><img src="./icons/github.svg" alt=""></a>
+                <a href="https://www.linkedin.com/in/joaopmattosdev/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="./icons/linkedin.svg" alt=""></a>
+                <a href="mailto:joaopedro272004@hotmail.com" aria-label="Email"><img src="./icons/email.svg" alt=""></a>
+            </div>
+        </div>
+        <p class="footer-note">
+            <span class="lang-en">&copy; 2026 João Pedro &middot; Hand-coded in HTML, CSS and JavaScript, no framework.</span>
+            <span class="lang-pt" style="display: none;">&copy; 2026 João Pedro &middot; Feito à mão em HTML, CSS e JavaScript, sem framework.</span>
+        </p>
+    </footer>
+
     <script src="JavaScriptMain.js"></script>
+
+    <script>
+        // Copia o e-mail e avisa no idioma atual
+        document.querySelector(".copy-email").addEventListener("click", async (e) => {
+            const btn = e.currentTarget;
+            const fb = document.querySelector(".copy-feedback");
+            const pt = localStorage.getItem("lang") === "pt";
+            const copiar = async (txt) => {
+                try { await navigator.clipboard.writeText(txt); return true; } catch { }
+                const ta = Object.assign(document.createElement("textarea"), { value: txt });
+                ta.style.cssText = "position:fixed;opacity:0";
+                document.body.appendChild(ta); ta.select();
+                const ok = document.execCommand("copy"); ta.remove();
+                if (!ok) throw new Error("copy");
+                return true;
+            };
+            try {
+                await copiar(btn.dataset.email);
+                fb.textContent = pt ? "E-mail copiado!" : "Email copied!";
+                btn.classList.add("copied");
+            } catch {
+                fb.textContent = pt ? "Não deu para copiar, selecione o e-mail acima." : "Couldn't copy, please select the email above.";
+            }
+            clearTimeout(btn._t);
+            btn._t = setTimeout(() => { fb.textContent = ""; btn.classList.remove("copied"); }, 2500);
+        });
+    </script>
 </body>
 
 </html>

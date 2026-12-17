@@ -24,6 +24,85 @@
     border-color: rgba(255, 255, 255, 0.3);
 }
 
+/* ---------- Avatar (foto com anel em gradiente) ---------- */
+@property --avatar-giro {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.avatar {
+    position: relative;
+    width: clamp(6.5rem, 18vw, 8.5rem);
+    aspect-ratio: 1;
+    padding: 0.22rem;
+    border-radius: 50%;
+    background: conic-gradient(from var(--avatar-giro), var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+    animation: avatar-giro 8s linear infinite;
+    box-shadow: 0 0.75rem 2.5rem rgba(124, 92, 255, 0.35);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avatar::after {
+    /* brilho difuso atrás do anel */
+    content: "";
+    position: absolute;
+    inset: -0.6rem;
+    z-index: -1;
+    border-radius: 50%;
+    background: inherit;
+    filter: blur(1.4rem);
+    opacity: 0.45;
+}
+
+.about-card:hover .avatar {
+    transform: scale(1.05) rotate(-3deg);
+}
+
+.avatar-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 30% 25%, #2a2540, #0f0d17 70%);
+}
+
+.avatar-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-initials {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(2.8rem, 8vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    padding-top: 0.15em; /* Bebas fica alta demais sem isso */
+    background: linear-gradient(135deg, #fff 20%, var(--accent) 60%, var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body.light-theme .avatar-inner {
+    background: radial-gradient(circle at 30% 25%, #ffffff, #ece9f7 70%);
+}
+
+body.light-theme .avatar-initials {
+    background-image: linear-gradient(135deg, #1b1830 20%, var(--accent) 60%, var(--accent-2));
+}
+
+@keyframes avatar-giro {
+    to { --avatar-giro: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .avatar { animation: none; }
+}
+
 .about-card .title {
     font-size: clamp(2.5rem, 7vw, 5rem);
 }

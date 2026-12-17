@@ -11,12 +11,12 @@ const body = document.body;
 const themeIcon = document.getElementById("theme-icon");
 const darkModeBtn = document.querySelector(".darkmode");
 
-const langBtn = document.querySelector(".language-toggle h1");
+const langBtn = document.getElementById("lang-text");
 const langToggleDiv = document.querySelector(".language-toggle");
 const enTexts = document.querySelectorAll(".lang-en");
 const ptTexts = document.querySelectorAll(".lang-pt");
 
-const navLinks = document.querySelectorAll(".about h1, .nome h1");
+const navLinks = document.querySelectorAll(".about .nav-item, .nome");
 
 // --- TEMA ---
 function initializeTheme() {
@@ -55,6 +55,7 @@ darkModeBtn.addEventListener("click", () => {
 // --- IDIOMA ---
 function applyLanguage(lang) {
     const isPt = lang === "pt";
+    document.documentElement.lang = isPt ? "pt-BR" : "en";
     langBtn.textContent = isPt ? "EN" : "BR";
     enTexts.forEach(el => el.style.display = isPt ? "none" : "");
     ptTexts.forEach(el => el.style.display = isPt ? "" : "none");

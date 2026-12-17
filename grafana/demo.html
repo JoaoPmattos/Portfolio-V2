@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboards ao vivo | João Pedro</title>
+    <meta name="description"
+        content="Dashboards de monitoramento feitas para o Grafana (HTML Graphics), rodando ao vivo com dados simulados.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap">
+    <!-- Gerado por grafana/build.js a partir de grafana/demo.html: edite lá, não aqui. -->
+    <style>
+        html, body { margin: 0; height: 100%; background: #111217; overflow: hidden; }
+        #palco { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+        #host { width: 100%; height: 100%; }
+
+        /* atalhos da demo: discretos, aparecem inteiros no hover */
+        .demo-voltar {
+            position: fixed; left: 0; top: 50%; z-index: 50; transform: translateY(-50%);
+            writing-mode: vertical-rl; rotate: 180deg;
+            padding: .9rem .32rem; border-radius: .7rem 0 0 .7rem;
+            font: 800 .62rem/1 Inter, Helvetica, Arial, sans-serif; letter-spacing: .12em;
+            color: #fff; text-decoration: none; text-transform: uppercase;
+            background: rgba(124, 92, 255, .22); border: 1px solid rgba(124, 92, 255, .45); border-left: 0;
+            backdrop-filter: blur(6px); opacity: .7; transition: opacity .3s, padding .3s, background .3s;
+        }
+        .demo-voltar:hover, .demo-voltar:focus-visible { opacity: 1; padding-left: .6rem; background: rgba(124, 92, 255, .45); }
+
+        /* celular em pé: o painel é desenhado para tela larga */
+        .demo-girar {
+            position: fixed; left: 50%; top: 1rem; transform: translateX(-50%); z-index: 50;
+            display: none; align-items: center; gap: .5rem; padding: .55rem .9rem; border-radius: 999px;
+            font: 700 .7rem/1.2 Inter, Helvetica, Arial, sans-serif; color: #fff; text-transform: uppercase;
+            background: rgba(124, 92, 255, .18); border: 1px solid rgba(124, 92, 255, .5);
+        }
+        body.retrato .demo-girar { display: inline-flex; }
+
+        /* celular: atalho vira pílula flutuante no canto, longe dos cards */
+        @media (max-width: 760px) {
+            .demo-voltar {
+                top: auto; bottom: 1rem; left: 1rem; transform: none; writing-mode: horizontal-tb; rotate: none;
+                padding: .6rem .9rem; border-radius: 999px; border-left: 1px solid rgba(124, 92, 255, .45);
+                background: rgba(8, 24, 38, .85); opacity: 1; box-shadow: 0 .5rem 1.2rem rgba(0, 0, 0, .45);
+            }
+            .demo-voltar:hover, .demo-voltar:focus-visible { padding-left: .9rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="palco">
+        <div id="host"></div>
+    </div>
+    <div class="demo-girar" role="note">⟳ Gire o celular para ver melhor</div>
+    <a class="demo-voltar" href="../works.html">← Portfólio</a>
+
+    <script src="dashboards.js"></script>
+    <script>
+        /* Roda o mesmo onRender do HTML Graphics fora do Grafana:
+           htmlNode = shadow root (igual ao plugin), data = intervalo de 6h até agora, refresh de 1 min. */
+        (function () {
+            var D = window.PF_DASHS, q = new URLSearchParams(location.search).get('d');
+            var uid = D[q] ? q : 'pf-menu', dash = D[uid];
+            window.PF_DEMO = {
+                link: function (u) { return '?d=' + encodeURIComponent(u); },
+                codigo: 'https://github.com/JoaoPmattos/Portfolio-V2/tree/main/grafana'
+            };
+            document.title = dash.titulo + ' | Dashboards ao vivo';
+
+            var host = document.getElementById('host'), raiz = host.attachShadow({ mode: 'open' });
+            raiz.innerHTML = '<style>' + dash.css + '</style><div class="pf" id="pf"></div>';
+
+            /* tablet / celular deitado: desenha numa base de 1366px e reduz (o painel é feito para monitor/TV) */
+            var BASE = 1366;
+            function encaixa() {
+                var W = innerWidth, H = innerHeight;
+                /* celular (até 760px): layout próprio, empilhado (media query no kit.css) */
+                document.body.classList.toggle('retrato', W > 760 && W < 900 && H > W);
+                if (W >= 1100 || W <= 760) { host.style.cssText = ''; return; }
+                var s = W / BASE, h = H > W ? 768 : H / s;
+                host.style.cssText = 'flex:none;width:' + BASE + 'px;height:' + h + 'px;zoom:' + s;
+            }
+            function dados() { var t = Date.now(); return { timeRange: { from: t - 6 * 3600e3, to: t } }; }
+            function desenha() { try { dash.render(raiz, dados()); } catch (e) { console.error(e); } }
+
+            encaixa(); desenha();
+            setInterval(desenha, 60000);
+            var esp; addEventListener('resize', function () { clearTimeout(esp); esp = setTimeout(function () { encaixa(); desenha(); }, 150); });
+        })();
+    </script>
+</body>
+
+</html>

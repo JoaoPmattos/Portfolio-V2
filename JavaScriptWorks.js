@@ -9,7 +9,7 @@
 const carousels = document.querySelectorAll('.carousel');
 
 carousels.forEach(carousel => {
-    const images = carousel.querySelectorAll('img');
+    const images = carousel.querySelectorAll(':scope > img');
     const prevBtn = carousel.querySelector('.prev-btn');
     const nextBtn = carousel.querySelector('.next-btn');
     let currentIndex = 0;
@@ -43,28 +43,28 @@ carousels.forEach(carousel => {
         images.forEach((img, i) => img.classList.toggle('active', i === index));
         dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
 
-        // Atualiza o link do botão "Visitar Site" principal do Card
-        const currentImg = images[index];
+        // Só o botão marcado com [data-follow-slide] (card do Figma) troca
+        // de link conforme o slide; os outros cards têm links fixos.
         const card = carousel.closest('.work-card');
-        const visitBtn = card.querySelector('a.btn-pill');
-        const newUrl = currentImg.getAttribute('data-url');
+        const followBtn = card.querySelector('a[data-follow-slide]');
+        const newUrl = images[index].getAttribute('data-url');
 
-        if (visitBtn && newUrl) {
-            visitBtn.href = newUrl;
+        if (followBtn && newUrl) {
+            followBtn.href = newUrl;
         }
     };
 
     // Inicialização
     showImage(currentIndex);
 
-    // --- NAVEGAÇÃO POR CLIQUE (SETAS) ---
-    nextBtn.addEventListener('click', (e) => {
+    // --- NAVEGAÇÃO POR CLIQUE (SETAS) — cards com uma imagem só não têm setas ---
+    if (nextBtn) nextBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         currentIndex = (currentIndex + 1) % images.length;
         showImage(currentIndex);
     });
 
-    prevBtn.addEventListener('click', (e) => {
+    if (prevBtn) prevBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         currentIndex = (currentIndex - 1 + images.length) % images.length;
         showImage(currentIndex);
@@ -106,6 +106,30 @@ carousels.forEach(carousel => {
 });
 
 
+// --- FILTROS POR CATEGORIA ---
+const filterChips = document.querySelectorAll('.filter-chip');
+const workCards = document.querySelectorAll('.work-card[data-category]');
+
+filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter;
+
+        filterChips.forEach(c => {
+            const isActive = c === chip;
+            c.classList.toggle('active', isActive);
+            c.setAttribute('aria-pressed', String(isActive));
+        });
+
+        workCards.forEach(card => {
+            const show = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('is-hidden', !show);
+            // garante que o card apareça mesmo se ainda não passou pelo scroll reveal
+            if (show) card.classList.add('in-view');
+        });
+    });
+});
+
+
 // --- MODAL / GALERIA (COM LINK DO PROJETO) ---
 const modal = document.createElement('div');
 modal.classList.add('modal-gallery');
@@ -136,7 +160,7 @@ modal.addEventListener('touchend', (e) => {
 
 function openModalSegmented(group, clickedSrc) {
     // Mapeia as imagens pegando o SRC e o DATA-URL
-    currentGallery = Array.from(document.querySelectorAll(`[data-gallery="${group}"] img`)).map(img => ({
+    currentGallery = Array.from(document.querySelectorAll(`[data-gallery="${group}"] > img`)).map(img => ({
         src: img.src,
         url: img.getAttribute('data-url')
     }));
@@ -155,7 +179,7 @@ function updateModal() {
     const currentItem = currentGallery[currentModalIndex];
 
     // Verifica o idioma atual para o texto do botão do modal
-    const isEnglish = document.querySelector(".language-toggle h1").textContent === "BR"; // Se mostra BR, tá em inglês
+    const isEnglish = document.getElementById("lang-text").textContent === "BR"; // Se mostra BR, tá em inglês
     const btnText = isEnglish ? "Visit Project" : "Visitar Projeto";
 
     // Se tiver URL, mostra o botão. Se não, não mostra.
@@ -200,3 +224,44 @@ function prevImageModal(e) {
     currentModalIndex = (currentModalIndex - 1 + currentGallery.length) % currentGallery.length;
     updateModal();
 }
+
+
+// --- COMPARADOR ANTES / DEPOIS (card da FigureArts) ---
+// O botão abre um slider sobre o print: a parte da esquerda mostra a
+// primeira versão e a da direita a versão nova. Funciona com mouse,
+// toque e teclado (é um input range por baixo).
+document.querySelectorAll('.carousel').forEach(carousel => {
+    const toggle = carousel.querySelector('.compare-toggle');
+    const compare = carousel.querySelector('.compare');
+    if (!toggle || !compare) return;
+    const range = compare.querySelector('.compare-range');
+
+    const setPos = (v) => compare.style.setProperty('--pos', v + '%');
+    range.addEventListener('input', () => setPos(range.value));
+    // clique/arrasto no comparador não abre o modal da galeria
+    compare.addEventListener('click', (e) => e.stopPropagation());
+    // arrastar o comparador no celular não pode virar o slide do carrossel
+    ['touchstart', 'touchend'].forEach(t => compare.addEventListener(t, (e) => e.stopPropagation(), { passive: true }));
+
+    toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const on = compare.hidden;
+        compare.hidden = !on;
+        toggle.classList.toggle('active', on);
+        toggle.setAttribute('aria-pressed', String(on));
+        if (on) {
+            // pequena "dica" de movimento na primeira abertura
+            range.value = 50; setPos(50);
+            if (!compare.dataset.hinted) {
+                compare.dataset.hinted = '1';
+                const t0 = performance.now();
+                const anima = (t) => {
+                    const p = Math.min(1, (t - t0) / 1200);
+                    setPos(50 + Math.sin(p * Math.PI * 2) * 16 * (1 - p));
+                    if (p < 1) requestAnimationFrame(anima);
+                };
+                requestAnimationFrame(anima);
+            }
+        }
+    });
+});

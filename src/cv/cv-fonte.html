@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- Fonte do currículo (uma coluna, legível por sistemas de recrutamento/ATS).
+     Gera os PDFs imprimindo esta página:
+     cv-fonte.html#pt  -> Curriculo-Joao-Pedro.pdf
+     cv-fonte.html#en  -> Resume-Joao-Pedro.pdf
+     Mantenha alinhado ao LinkedIn e ao portfólio. -->
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>João Pedro de Matos Pereira — Currículo</title>
+    <style>
+        @page { size: A4; margin: 10mm 13mm 9mm; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #111; font-size: 9pt; line-height: 1.34; background: #fff; }
+        a { color: inherit; text-decoration: none; }
+
+        header { padding-bottom: 1mm; }
+                h1 { font-size: 21pt; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+        .role { font-size: 11pt; font-weight: 400; color: #333; margin-top: 0.8mm; }
+        .contact { margin-top: 1.2mm; font-size: 9pt; color: #333; }
+        .contact > span + span::before { content: " · "; color: #999; }
+        .contact a { color: #111; }
+
+        h2 { font-size: 9.2pt; letter-spacing: 0.12em; text-transform: uppercase; color: #111; font-weight: 700; margin: 3.4mm 0 1.4mm; padding-bottom: 0.8mm; border-bottom: 0.3mm solid #111; }
+        p { margin-bottom: 0.6mm; }
+        ul { margin: 0.8mm 0 0 4.5mm; }
+        li { margin-bottom: 0.3mm; }
+
+        .item { margin-bottom: 1.8mm; break-inside: avoid; }
+        .head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+        h3 { font-size: 9.8pt; font-weight: 600; }
+        .org { font-weight: 400; color: #333; }
+        .when { font-size: 8.8pt; color: #555; white-space: nowrap; }
+        .link { font-size: 8.8pt; color: #555; }
+
+        .skills p { margin-bottom: 0.7mm; }
+        .skills b, .lines b { font-weight: 600; }
+        .lines p { margin-bottom: 0.4mm; }
+
+        [data-l] { display: none; }
+        html[lang="pt-br"] [data-l="pt"], html[lang="en"] [data-l="en"] { display: revert; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>João Pedro de Matos Pereira</h1>
+        <div class="role"><span data-l="pt">Desenvolvedor Front-End · Dashboards e Data Viz em Grafana</span><span data-l="en">Front-End Developer · Grafana Dashboards & Data Viz</span></div>
+        <div class="contact">
+            <span>Araraquara, SP<span data-l="pt">, Brasil</span><span data-l="en">, Brazil</span></span><span><a href="https://wa.me/5516997639135">+55 16 99763-9135</a></span><span><a href="mailto:joaopedro272004@hotmail.com">joaopedro272004@hotmail.com</a></span>
+        </div>
+        <div class="contact">
+            <span><span data-l="pt">Portfólio</span><span data-l="en">Portfolio</span>: <a href="https://joaopmattos.github.io/Portfolio-V2/">joaopmattos.github.io/Portfolio-V2</a></span><span>LinkedIn: <a href="https://www.linkedin.com/in/joaopmattosdev/">linkedin.com/in/joaopmattosdev</a></span><span>GitHub: <a href="https://github.com/JoaoPmattos">github.com/JoaoPmattos</a></span>
+        </div>
+    </header>
+
+    <section>
+        <h2><span data-l="pt">Resumo</span><span data-l="en">Summary</span></h2>
+        <p data-l="pt">Desenvolvedor front-end com mais de 2 anos de experiência em interfaces de monitoramento e visualização de dados. Na Flowbix, desenvolvo dashboards no Grafana com HTML, CSS e JavaScript, com gráficos SVG próprios, e padronizo o visual dos ambientes de clientes na identidade de cada marca. Também crio sites responsivos, do protótipo no Figma até a página no ar.</p>
+        <p data-l="en">Front-end developer with 2+ years of experience in monitoring interfaces and data visualization. At Flowbix I build Grafana dashboards with HTML, CSS and JavaScript, with hand-made SVG charts, and standardize the look of client environments in each brand's identity. I also build responsive websites, from the Figma prototype to the live page.</p>
+    </section>
+
+    <section class="skills">
+        <h2><span data-l="pt">Competências</span><span data-l="en">Skills</span></h2>
+        <p><b>Front-end:</b> HTML5, CSS3 (Flexbox, Grid, <span data-l="pt">animações</span><span data-l="en">animations</span>), JavaScript (ES6+), SVG, <span data-l="pt">design responsivo / mobile-first, SEO técnico (dados estruturados)</span><span data-l="en">responsive / mobile-first design, technical SEO (structured data)</span></p>
+        <p><b><span data-l="pt">Dados e monitoramento</span><span data-l="en">Data & monitoring</span>:</b> Grafana (HTML Graphics), Zabbix, SQL, <span data-l="pt">APIs REST</span><span data-l="en">REST APIs</span></p>
+        <p><b><span data-l="pt">Ferramentas</span><span data-l="en">Tools</span>:</b> Git, GitHub, Figma, VS Code, Capacitor, IndexedDB, PWA</p>
+        <p><b>UI/UX:</b> <span data-l="pt">padronização visual, design systems de dashboards, identidade de marca, usabilidade</span><span data-l="en">visual standardization, dashboard design systems, brand identity, usability</span></p>
+        <p><b><span data-l="pt">Idiomas</span><span data-l="en">Languages</span>:</b> <span data-l="pt">português nativo · inglês intermediário (boa leitura e compreensão)</span><span data-l="en">Portuguese native · English intermediate (strong reading and listening)</span></p>
+    </section>
+
+    <section>
+        <h2><span data-l="pt">Experiência</span><span data-l="en">Experience</span></h2>
+
+        <div class="item">
+            <div class="head">
+                <h3><span data-l="pt">Desenvolvedor Front-End (Analista de Desenvolvimento Jr)</span><span data-l="en">Front-End Developer (Junior Analyst)</span> <span class="org">· Flowbix</span></h3>
+                <span class="when"><span data-l="pt">jan 2026 – atual</span><span data-l="en">Jan 2026 – Present</span></span>
+            </div>
+            <ul data-l="pt">
+                <li>Desenvolvimento de dashboards e painéis customizados no Grafana com HTML, CSS e JavaScript (HTML Graphics), incluindo gráficos SVG próprios, filtros e modais de detalhe.</li>
+                <li>Padronização visual de ambientes de clientes na identidade de cada marca: header, cards, cores, menus de navegação e tela de login.</li>
+                <li>Integração com Zabbix, SQL e APIs REST para métricas e alertas em tempo real.</li>
+                <li>Layouts responsivos e melhorias de leitura para as equipes que monitoram a operação no dia a dia.</li>
+            </ul>
+            <ul data-l="en">
+                <li>Built custom Grafana dashboards and panels with HTML, CSS and JavaScript (HTML Graphics), including hand-made SVG charts, filters and detail modals.</li>
+                <li>Standardized client environments in each brand's identity: header, cards, colors, navigation menus and login screen.</li>
+                <li>Integrated Zabbix, SQL and REST APIs for real-time metrics and alerts.</li>
+                <li>Responsive layouts and readability improvements for the teams that monitor operations day to day.</li>
+            </ul>
+        </div>
+
+        <div class="item">
+            <div class="head">
+                <h3><span data-l="pt">Desenvolvedor Front-End – Estagiário</span><span data-l="en">Front-End Developer Intern</span> <span class="org">· Flowbix</span></h3>
+                <span class="when"><span data-l="pt">ago 2024 – jan 2026</span><span data-l="en">Aug 2024 – Jan 2026</span></span>
+            </div>
+            <ul data-l="pt">
+                <li>Desenvolvimento de painéis customizados no Grafana com HTML, CSS e JavaScript para monitoramento de infraestrutura e de negócio.</li>
+                <li>Melhorias de interface e usabilidade para deixar métricas complexas fáceis de ler.</li>
+                <li>Apoio na integração com SQL e Zabbix e na aplicação do padrão visual da empresa nos ambientes de clientes.</li>
+            </ul>
+            <ul data-l="en">
+                <li>Built custom Grafana panels with HTML, CSS and JavaScript for infrastructure and business monitoring.</li>
+                <li>Interface and usability improvements to make complex metrics easy to read.</li>
+                <li>Supported SQL and Zabbix integration and applied the company's visual standard across client environments.</li>
+            </ul>
+        </div>
+
+        <div class="item">
+            <div class="head">
+                <h3><span data-l="pt">Técnico de TI</span><span data-l="en">IT Technician</span> <span class="org">· COC</span></h3>
+                <span class="when"><span data-l="pt">out 2023 – jun 2024</span><span data-l="en">Oct 2023 – Jun 2024</span></span>
+            </div>
+            <ul data-l="pt">
+                <li>Manutenção preventiva e corretiva de computadores, rede, servidor local e equipamentos multimídia da escola; suporte a usuários em Windows e Linux.</li>
+            </ul>
+            <ul data-l="en">
+                <li>Preventive and corrective maintenance of the school's computers, network, local server and multimedia equipment; user support on Windows and Linux.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2><span data-l="pt">Projetos</span><span data-l="en">Projects</span> <span style="font-weight:400;letter-spacing:0;text-transform:none;color:#555">· <span data-l="pt">detalhes e imagens no portfólio</span><span data-l="en">details and screenshots in the portfolio</span></span></h2>
+
+        <div class="item">
+            <div class="head"><h3><span data-l="pt">Dashboards Grafana ao vivo</span><span data-l="en">Live Grafana dashboards</span></h3><a class="link" href="https://joaopmattos.github.io/Portfolio-V2/dashboards-ao-vivo/">joaopmattos.github.io/Portfolio-V2/dashboards-ao-vivo</a></div>
+            <p data-l="pt">Menu inicial e dashboards de servidores, rede, vendas e consumo de tokens de IA, com gráficos SVG feitos à mão (sem biblioteca), filtros, tooltips e versão mobile, rodando com dados simulados.</p>
+            <p data-l="en">Home menu plus servers, network, sales and AI token usage dashboards, with hand-made SVG charts (no library), filters, tooltips and a mobile version, running on simulated data.</p>
+        </div>
+
+        <div class="item">
+            <div class="head"><h3><span data-l="pt">Templates de sites: clínica, academia e advocacia</span><span data-l="en">Website templates: clinic, gym and law firm</span></h3></div>
+            <p data-l="pt">Sites mobile-first com páginas por serviço e FAQ com dados estruturados para busca local, grade de horários que destaca o dia e a próxima aula, e barra fixa de contato no celular.</p>
+            <p data-l="en">Mobile-first sites with per-service pages and FAQ with structured data for local search, a class schedule that highlights today and the next class, and a fixed contact bar on mobile.</p>
+        </div>
+
+        <div class="item">
+            <div class="head"><h3>FigureArts <span class="org">· <span data-l="pt">loja de colecionáveis</span><span data-l="en">collectibles store</span></span></h3><a class="link" href="https://joaopmattos.github.io/figurearts-loja/">joaopmattos.github.io/figurearts-loja</a></div>
+            <p data-l="pt">Redesign da minha primeira versão: pré-venda com contagem regressiva, catálogo com busca e filtros, carrinho e favoritos salvos no navegador e pedido pelo WhatsApp.</p>
+            <p data-l="en">Redesign of my first version: pre-order countdown, catalog with search and filters, cart and favorites saved in the browser, and orders through WhatsApp.</p>
+        </div>
+
+        <div class="item">
+            <div class="head"><h3>PanelVerse <span class="org">· <span data-l="pt">app Android</span><span data-l="en">Android app</span></span></h3></div>
+            <p data-l="pt">Leitor offline de HQs, mangás, PDFs e livros: começou como app web com Node e virou app Android (Capacitor + IndexedDB), com modos de leitura, grifos, estatísticas e temas.</p>
+            <p data-l="en">Offline reader for comics, manga, PDFs and books: started as a Node web app and became an Android app (Capacitor + IndexedDB) with reading modes, highlights, stats and themes.</p>
+        </div>
+    </section>
+
+    <section class="lines">
+        <h2><span data-l="pt">Formação e certificações</span><span data-l="en">Education & certifications</span></h2>
+        <div class="head"><p><b><span data-l="pt">Tecnólogo em Análise e Desenvolvimento de Sistemas</span><span data-l="en">Associate Degree in Systems Analysis and Development</span></b> · Universidade Paulista (UNIP)</p><span class="when">2023 – 2025</span></div>
+        <div class="head"><p><b><span data-l="pt">Técnico em Informática</span><span data-l="en">IT Technical Course</span></b> · Senac São Paulo</p><span class="when">2023 – 2024</span></div>
+        <div class="head"><p><b>UX Design – <span data-l="pt">Criando Dashboards no Grafana</span><span data-l="en">Building Dashboards in Grafana</span></b> · Flowbix</p><span class="when"><span data-l="pt">nov 2024</span><span data-l="en">Nov 2024</span></span></div>
+        <div class="head"><p><b><span data-l="pt">HTML e CSS Essencial – Front End Completo</span><span data-l="en">Essential HTML & CSS – Complete Front End</span></b> · Udemy</p><span class="when"><span data-l="pt">mar 2025</span><span data-l="en">Mar 2025</span></span></div>
+    </section>
+
+    <script>
+        if (location.hash === '#en') document.documentElement.lang = 'en';
+    </script>
+</body>
+
+</html>

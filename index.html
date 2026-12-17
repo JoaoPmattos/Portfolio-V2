@@ -9,17 +9,17 @@
     <meta name="theme-color" content="#ff5c5c">
 
     <meta name="description"
-        content="Portfólio de João Pedro — Desenvolvedor Front-End especializado em Web Design, UX/UI e dashboards em Grafana.">
+        content="Portfólio de João Pedro — Desenvolvedor Front-End especializado em dashboards, visualização de dados com Grafana e sites responsivos.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://joaopmattos.github.io/Portfolio-V2/">
-    <meta property="og:title" content="João Pedro — Digital Designer & Front-End Developer">
+    <meta property="og:title" content="João Pedro — Front-End Developer">
     <meta property="og:description"
-        content="Especializado em Web Design, UX/UI e Desenvolvimento Front-End. Confira meus projetos.">
+        content="Interfaces, dashboards e visualização de dados com Grafana. Confira meus projetos.">
     <meta property="og:image" content="https://joaopmattos.github.io/Portfolio-V2/src/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="João Pedro — Digital Designer & Front-End Developer">
+    <meta name="twitter:title" content="João Pedro — Front-End Developer">
     <meta name="twitter:description"
-        content="Especializado em Web Design, UX/UI e Desenvolvimento Front-End. Confira meus projetos.">
+        content="Interfaces, dashboards e visualização de dados com Grafana. Confira meus projetos.">
     <meta name="twitter:image" content="https://joaopmattos.github.io/Portfolio-V2/src/og-image.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,33 +40,33 @@
     <div class="background-header">
         <div class="header">
             <a href="index.html" class="nome">
-                <h1>João Pedro</h1>
+                <span class="nome-txt">João Pedro</span>
             </a>
 
-            <div class="about">
-                <h1 class="About">
+            <nav class="about" aria-label="Menu">
+                <span class="nav-item About">
                     <a href="about.html">
                         <span class="lang-en">About</span>
                         <span class="lang-pt" style="display: none;">Sobre</span>
                     </a>
-                </h1>
-                <h1 class="Works">
+                </span>
+                <span class="nav-item Works">
                     <a href="works.html">
                         <span class="lang-en">Works</span>
                         <span class="lang-pt" style="display: none;">Trabalhos</span>
                     </a>
-                </h1>
-                <h1 class="Contact">
+                </span>
+                <span class="nav-item Contact">
                     <a href="contact.html">
                         <span class="lang-en">Contact</span>
                         <span class="lang-pt" style="display: none;">Contato</span>
                     </a>
-                </h1>
-            </div>
+                </span>
+            </nav>
 
             <div class="actions-container">
                 <div class="language-toggle">
-                    <h1 id="lang-text">BR</h1>
+                    <span id="lang-text">BR</span>
                 </div>
                 <div class="darkmode">
                     <img class="lua" id="theme-icon" src="./icons/moon.svg" alt="">
@@ -78,17 +78,17 @@
     <div class="background-text">
         <div class="title-container" data-reveal>
             <h1 class="title">
-                <span class="lang-en">Digital Designer</span>
-                <span class="lang-pt" style="display: none;">Designer Digital</span>
+                <span class="lang-en">Front-End Developer</span>
+                <span class="lang-pt" style="display: none;">Desenvolvedor Front-End</span>
             </h1>
         </div>
 
         <div class="subtitle-container" data-reveal>
             <p class="subtitle" id="animated-text-en">
-                Specialized in Web Design, UX/UI, and Front End Development.
+                Interfaces, dashboards and data visualization with Grafana.
             </p>
             <p class="subtitle" id="animated-text-pt" style="display: none;">
-                Especializado em Web Design, UX/UI e Desenvolvimento Front End.
+                Interfaces, dashboards e visualização de dados com Grafana.
             </p>
         </div>
 
@@ -98,8 +98,61 @@
                 <span class="lang-pt" style="display: none;">Ver meus projetos</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
+            <a href="./src/cv/Resume-Joao-Pedro.pdf" download class="btn-outline lang-en">
+                Download CV <span class="btn-arrow" aria-hidden="true">&darr;</span>
+            </a>
+            <a href="./src/cv/Curriculo-Joao-Pedro.pdf" download class="btn-outline lang-pt" style="display: none;">
+                Baixar currículo <span class="btn-arrow" aria-hidden="true">&darr;</span>
+            </a>
         </div>
+
+        <ul class="hero-stats" data-reveal>
+            <li>
+                <strong>2+</strong>
+                <span class="lang-en">years in front-end</span>
+                <span class="lang-pt" style="display: none;">anos de front-end</span>
+            </li>
+            <li>
+                <a href="works.html">
+                    <strong>9</strong>
+                    <span class="lang-en">projects in the portfolio</span>
+                    <span class="lang-pt" style="display: none;">projetos no portfólio</span>
+                </a>
+            </li>
+            <li>
+                <a href="./dashboards-ao-vivo/" target="_blank" rel="noopener">
+                    <strong class="stat-word">Multi-brand</strong>
+                    <span class="lang-en">Grafana dashboards in each client's brand</span>
+                    <span class="lang-pt" style="display: none;">dashboards Grafana na identidade de cada cliente</span>
+                </a>
+            </li>
+            <li>
+                <strong>0</strong>
+                <span class="lang-en">chart libraries, pure SVG</span>
+                <span class="lang-pt" style="display: none;">bibliotecas de gráfico, SVG puro</span>
+            </li>
+        </ul>
     </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="index.html" class="footer-brand">João Pedro</a>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="about.html"><span class="lang-en">About</span><span class="lang-pt" style="display: none;">Sobre</span></a>
+                <a href="works.html"><span class="lang-en">Works</span><span class="lang-pt" style="display: none;">Trabalhos</span></a>
+                <a href="contact.html"><span class="lang-en">Contact</span><span class="lang-pt" style="display: none;">Contato</span></a>
+            </nav>
+            <div class="footer-social">
+                <a href="https://github.com/JoaoPmattos" target="_blank" rel="noopener" aria-label="GitHub"><img src="./icons/github.svg" alt=""></a>
+                <a href="https://www.linkedin.com/in/joaopmattosdev/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="./icons/linkedin.svg" alt=""></a>
+                <a href="mailto:joaopedro272004@hotmail.com" aria-label="Email"><img src="./icons/email.svg" alt=""></a>
+            </div>
+        </div>
+        <p class="footer-note">
+            <span class="lang-en">&copy; 2026 João Pedro &middot; Hand-coded in HTML, CSS and JavaScript, no framework.</span>
+            <span class="lang-pt" style="display: none;">&copy; 2026 João Pedro &middot; Feito à mão em HTML, CSS e JavaScript, sem framework.</span>
+        </p>
+    </footer>
 
     <script src="JavaScriptMain.js"></script>
     <script src="JavaScriptHome.js"></script>

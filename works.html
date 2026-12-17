@@ -9,17 +9,17 @@
     <meta name="theme-color" content="#ff5c5c">
 
     <meta name="description"
-        content="Projetos de João Pedro — protótipos em Figma, dashboards em Grafana e sites publicados para clientes.">
+        content="Projetos de João Pedro, desenvolvedor front-end: dashboards no Grafana, landing pages publicadas e protótipos de UI no Figma.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://joaopmattos.github.io/Portfolio-V2/works.html">
     <meta property="og:title" content="Projetos — João Pedro, Front-End Developer">
     <meta property="og:description"
-        content="Protótipos em Figma, dashboards em Grafana e sites publicados para clientes.">
+        content="Dashboards no Grafana, landing pages publicadas e protótipos de UI no Figma.">
     <meta property="og:image" content="https://joaopmattos.github.io/Portfolio-V2/src/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Projetos — João Pedro, Front-End Developer">
     <meta name="twitter:description"
-        content="Protótipos em Figma, dashboards em Grafana e sites publicados para clientes.">
+        content="Dashboards no Grafana, landing pages publicadas e protótipos de UI no Figma.">
     <meta name="twitter:image" content="https://joaopmattos.github.io/Portfolio-V2/src/og-image.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,32 +41,32 @@
     <div class="background-header">
         <div class="header">
             <a href="index.html" class="nome">
-                <h1>João Pedro</h1>
+                <span class="nome-txt">João Pedro</span>
             </a>
 
-            <div class="about">
-                <h1 class="About">
+            <nav class="about" aria-label="Menu">
+                <span class="nav-item About">
                     <a href="about.html">
                         <span class="lang-en">About</span>
                         <span class="lang-pt" style="display: none;">Sobre</span>
                     </a>
-                </h1>
-                <h1 class="Works active"> <a href="works.html">
+                </span>
+                <span class="nav-item Works active"> <a href="works.html">
                         <span class="lang-en">Works</span>
                         <span class="lang-pt" style="display: none;">Trabalhos</span>
                     </a>
-                </h1>
-                <h1 class="Contact">
+                </span>
+                <span class="nav-item Contact">
                     <a href="contact.html">
                         <span class="lang-en">Contact</span>
                         <span class="lang-pt" style="display: none;">Contato</span>
                     </a>
-                </h1>
-            </div>
+                </span>
+            </nav>
 
             <div class="actions-container">
                 <div class="language-toggle">
-                    <h1 id="lang-text">BR</h1>
+                    <span id="lang-text">BR</span>
                 </div>
                 <div class="darkmode">
                     <img class="lua" id="theme-icon" src="./icons/moon.svg" alt="">
@@ -83,111 +83,518 @@
             </h1>
         </div>
 
-        <a href="#works-grid" class="scroll-indicator" aria-label="Scroll to projects">
-            <span class="scroll-mouse"><span class="scroll-dot"></span></span>
-            <span class="scroll-label">
-                <span class="lang-en">Scroll</span>
-                <span class="lang-pt" style="display: none;">Role</span>
-            </span>
-        </a>
+        <p class="works-intro" data-reveal>
+            <span class="lang-en">Front-end projects, from Grafana dashboards to live websites. Each card shows the
+                goal, the stack and links to the live version and the code.</span>
+            <span class="lang-pt" style="display: none;">Projetos de front-end, de dashboards no Grafana a sites
+                publicados. Cada card mostra o objetivo, a stack e os links para a versão ao vivo e o código.</span>
+        </p>
+
+        <div class="works-filters" role="toolbar" aria-label="Filter projects" data-reveal>
+            <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">
+                <span class="lang-en">All</span><span class="lang-pt" style="display: none;">Todos</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="dashboards" aria-pressed="false">Dashboards</button>
+            <button type="button" class="filter-chip" data-filter="websites" aria-pressed="false">
+                <span class="lang-en">Websites &amp; Apps</span><span class="lang-pt" style="display: none;">Sites e Apps</span>
+            </button>
+            <button type="button" class="filter-chip" data-filter="design" aria-pressed="false">UI / Figma</button>
+        </div>
 
         <div class="works-container" id="works-grid">
 
-            <div class="work-card glass" data-reveal>
-                <div class="carousel" data-gallery="portfolio">
-                    <button class="carousel-btn prev-btn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
-                    <button class="carousel-btn next-btn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
-
-                    <img src="./src/firstPortfolio.png" alt="First Portfolio"
-                        data-url="https://www.figma.com/proto/waEC27iJDYARuq4zOUA5nm/Portfolio--Atualizado-?t=BQZooocQI93o0V8q-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&node-id=22-48&starting-point-node-id=22%3A19">
-
-                    <img src="./src/LOGIN_colegio_vencer.png" alt="Tela de Login - Colegio Vencer"
-                        data-url="https://www.figma.com/proto/4NVvVl0W5haOUJn0XlW9Op/PIM-V?node-id=16-29&p=f&t=NpfgNiH4lIN0AuuY-1&scaling=contain&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=22%3A83">
-                    <img src="./src/INICIO_figma_marvel.png" alt="Tela de Login - Pagina Inicial Marvel"
-                        data-url="https://www.figma.com/proto/l7bp9zjYEkn7BypgalVTOG/Pagina-da-Marvel--Atualizado-?node-id=1-3&t=ThkUXuPuMcqBf9SH-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A3">
-                    <img src="./src/Home_pizzaria.png" alt="Tela de Login - Pagina Inicial Marvel"
-                        data-url="https://www.figma.com/proto/WKouMWsYoSCuYPx04kRvpx/Pizzaria-Celia--Atualizado-?node-id=3-2&p=f&t=2YXCZ6teEvLGMMGJ-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A2">
-                </div>
-
-                <p class="work-description">
-                    <span class="lang-en">FIGMA Projects</span>
-                    <span class="lang-pt" style="display: none;">Projetos no FIGMA</span>
-                </p>
-                <p class="work-details">
-                    <span class="lang-en">UI/UX prototypes in Figma — from login screens to full page layouts,
-                        focused on usability.</span>
-                    <span class="lang-pt" style="display: none;">Protótipos de UI/UX no Figma — de telas de login a
-                        páginas completas, com foco em usabilidade.</span>
-                </p>
-                <a href="#" target="_blank" class="btn-pill">
-                    <span class="btn-label">
-                        <span class="lang-en">Visit Project</span>
-                        <span class="lang-pt" style="display: none;">Visitar Projeto</span>
-                    </span>
-                    <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-            </div>
-
-            <div class="work-card glass" data-reveal>
+            <!-- ===== DESTAQUE: DASHBOARDS ===== -->
+            <article class="work-card glass featured" data-category="dashboards" data-reveal>
                 <div class="carousel" data-gallery="dashboard">
                     <button class="carousel-btn prev-btn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
                     <button class="carousel-btn next-btn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
 
-                    <img src="./src/abra.png" alt="Dashboard">
-                    <img src="./src/Charmander.png" alt="Dashboard">
-                    <img src="./src/Arcanine.png" alt="Dashboard">
-                    <img src="./src/Dashboard - Loja de Roupas.png" alt="Loja de Roupas">
+                    <img src="./src/works/dash-servidores.jpg" alt="Grafana dashboard: server monitoring with KPIs, resource chart, host cards and open alerts">
+                    <img loading="lazy" decoding="async" src="./src/works/dashboards-mobile.jpg" alt="The same dashboards on a phone: stacked layout with KPIs, charts and host cards">
+                    <img loading="lazy" decoding="async" src="./src/works/dash-rede.jpg" alt="Grafana dashboard: network monitoring with traffic, latency per destination and router status">
+                    <img loading="lazy" decoding="async" src="./src/works/dash-vendas.jpg" alt="Grafana dashboard: e-commerce sales with revenue per hour, categories and latest orders">
+                    <img loading="lazy" decoding="async" src="./src/works/dash-tokens-ia.jpg" alt="Grafana dashboard: LLM token usage and estimated cost per model and project">
+                    <img loading="lazy" decoding="async" src="./src/works/dash-menu.jpg" alt="Grafana home menu linking to each monitoring dashboard">
                 </div>
-                <p class="work-description">
-                    <span class="lang-en">Dashboards in Grafana</span>
-                    <span class="lang-pt" style="display: none;">Dashboards no Grafana</span>
-                </p>
-                <p class="work-details">
-                    <span class="lang-en">Monitoring and data-visualization dashboards built with Grafana.</span>
-                    <span class="lang-pt" style="display: none;">Dashboards de monitoramento e visualização de dados
-                        construídos no Grafana.</span>
-                </p>
 
-                <div class="btn-pill static-btn">
-                    <span class="btn-label">
-                        <span class="lang-en">View Dashboard</span>
-                        <span class="lang-pt" style="display: none;">Ver Dashboard</span>
+                <div class="work-body">
+                    <span class="work-tag">
+                        <span class="lang-en">Featured · Dashboards</span>
+                        <span class="lang-pt" style="display: none;">Destaque · Dashboards</span>
                     </span>
+                    <h2 class="work-description">
+                        <span class="lang-en">Grafana Dashboards &amp; HTML Graphics</span>
+                        <span class="lang-pt" style="display: none;">Dashboards no Grafana &amp; HTML Graphics</span>
+                    </h2>
+                    <p class="work-details">
+                        <span class="lang-en">My day-to-day at Flowbix: turning monitoring data into clear,
+                            standardized dashboards. Grafana's default panels only go so far, so I build custom
+                            interfaces with HTML, CSS and JavaScript inside the HTML Graphics panel.</span>
+                        <span class="lang-pt" style="display: none;">Meu dia a dia na Flowbix: transformar dados de
+                            monitoramento em dashboards claros e padronizados. Os painéis nativos do Grafana têm
+                            limites, então construo interfaces próprias com HTML, CSS e JavaScript dentro do painel
+                            HTML Graphics.</span>
+                    </p>
+                    <ul class="work-highlights">
+                        <li>
+                            <span class="lang-en">Visual standard (header, cards, colors, menus) applied across
+                                several client environments, each in its own brand identity: logo, colors and login screen</span>
+                            <span class="lang-pt" style="display: none;">Padrão visual (header, cards, cores, menus)
+                                aplicado em vários ambientes de clientes, cada um na sua identidade visual: logo, cores e tela de login</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Demo set of four monitoring dashboards plus a home menu: servers,
+                                network, e-commerce sales and LLM token usage</span>
+                            <span class="lang-pt" style="display: none;">Conjunto demo com quatro dashboards de
+                                monitoramento e um menu inicial: servidores, rede, vendas e consumo de tokens de IA</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Responsive: on a phone the panels rearrange into a stacked layout,
+                                with scrollable filters and tables, instead of a shrunken desktop screen</span>
+                            <span class="lang-pt" style="display: none;">Responsivas: no celular os painéis se
+                                reorganizam empilhados, com filtros e tabelas que rolam para o lado, em vez de uma tela
+                                de desktop encolhida</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Hand-drawn SVG charts, including 2.5D columns and pie charts, with
+                                crosshair tooltips, filters, pagination and detail modals, with no chart library</span>
+                            <span class="lang-pt" style="display: none;">Gráficos em SVG feitos à mão, incluindo colunas
+                                e pizzas em 2.5D, com tooltip de mira, filtros, paginação e modal de detalhe, sem
+                                biblioteca de gráficos</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Client dashboards are confidential, so these run on simulated data
+                                generated in the browser</span>
+                            <span class="lang-pt" style="display: none;">Os dashboards de clientes são confidenciais;
+                                estes usam dados simulados gerados no navegador</span>
+                        </li>
+                    </ul>
+                    <ul class="work-stack" aria-label="Stack">
+                        <li>Grafana</li>
+                        <li>HTML Graphics</li>
+                        <li>JavaScript</li>
+                        <li>SVG</li>
+                        <li>CSS</li>
+                    </ul>
+                    <div class="work-actions">
+                        <a href="./dashboards-ao-vivo/" target="_blank" rel="noopener" class="btn-pill">
+                            <span class="btn-label">
+                                <span class="lang-en">Live demo</span>
+                                <span class="lang-pt" style="display: none;">Ver ao vivo</span>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://github.com/JoaoPmattos/grafana-html-graphics" target="_blank"
+                            rel="noopener" class="btn-ghost"><i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span class="lang-en">Component library</span><span class="lang-pt" style="display: none;">Biblioteca de componentes</span>
+                        </a>
+                    </div>
                 </div>
-            </div>
+            </article>
 
-            <div class="work-card glass" data-reveal>
-                <div class="carousel" data-gallery="websites">
+            <!-- ===== TEMPLATE CLÍNICAS (capturas sem a marca do cliente real) ===== -->
+            <article class="work-card glass" data-category="websites" data-reveal>
+                <div class="carousel" data-gallery="tpl-clinica">
+                    <button class="carousel-btn prev-btn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next-btn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-clinica-1.jpg" alt="Clinic template: hero section"
+                        data-url="https://joaopmattos.github.io/template-clinica-odontologica/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-clinica-2.jpg" alt="Clinic template on mobile"
+                        data-url="https://joaopmattos.github.io/template-clinica-odontologica/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-clinica-3.jpg" alt="Clinic template: treatments"
+                        data-url="https://joaopmattos.github.io/template-clinica-odontologica/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-clinica-4.jpg" alt="Clinic template: treatment steps timeline"
+                        data-url="https://joaopmattos.github.io/template-clinica-odontologica/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-clinica-5.jpg" alt="Clinic template: service page"
+                        data-url="https://joaopmattos.github.io/template-clinica-odontologica/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-clinica-6.jpg" alt="Clinic template: FAQ"
+                        data-url="https://joaopmattos.github.io/template-clinica-odontologica/">
+                </div>
+                <div class="work-body">
+                    <span class="work-tag">
+                        <span class="lang-en">Website · Template</span>
+                        <span class="lang-pt" style="display: none;">Site · Template</span>
+                    </span>
+                    <h2 class="work-description">
+                        <span class="lang-en">Clinic website template</span>
+                        <span class="lang-pt" style="display: none;">Template para clínicas</span>
+                    </h2>
+                    <p class="work-details">
+                        <span class="lang-en">Multi-page site for health professionals, built for a real dentist and
+                            turned into a reusable base: swap name, colors and photos and it is ready for the next
+                            client.</span>
+                        <span class="lang-pt" style="display: none;">Site de várias páginas para profissionais da
+                            saúde, feito para um dentista real e transformado em base reutilizável: troca nome, cores e
+                            fotos e está pronto para o próximo cliente.</span>
+                    </p>
+                    <ul class="work-highlights">
+                        <li>
+                            <span class="lang-en">One page per treatment plus an FAQ, written and structured for local
+                                search (structured data, city in titles)</span>
+                            <span class="lang-pt" style="display: none;">Uma página por tratamento e central de
+                                dúvidas, escritas e estruturadas para busca local (dados estruturados, cidade nos
+                                títulos)</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Treatment steps as a connected timeline, scroll reveals and a typing
+                                logo</span>
+                            <span class="lang-pt" style="display: none;">Etapas do tratamento em linha do tempo
+                                conectada, animações ao rolar e logo com efeito de digitação</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Mobile first, with a fixed call/WhatsApp bar at the bottom of the
+                                screen</span>
+                            <span class="lang-pt" style="display: none;">Pensado primeiro para o celular, com barra
+                                fixa de ligar/WhatsApp no rodapé da tela</span>
+                        </li>
+                    </ul>
+                    <ul class="work-stack" aria-label="Stack">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>SEO</li>
+                        <li>Responsive</li>
+                    </ul>
+                    <div class="work-actions">
+                        <a href="https://joaopmattos.github.io/template-clinica-odontologica/" target="_blank" rel="noopener"
+                            class="btn-pill">
+                            <span class="btn-label"><span class="lang-en">Live site</span><span class="lang-pt"
+                                    style="display: none;">Ver site</span></span>
+                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="https://github.com/JoaoPmattos/template-clinica-odontologica" target="_blank" rel="noopener"
+                            class="btn-ghost"><i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span class="lang-en">Code</span><span class="lang-pt" style="display: none;">Código</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== TEMPLATE ACADEMIAS (capturas sem a marca do cliente real) ===== -->
+            <article class="work-card glass" data-category="websites" data-reveal>
+                <div class="carousel" data-gallery="tpl-academia">
+                    <button class="carousel-btn prev-btn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next-btn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-academia-1.jpg" alt="Gym template: hero section"
+                        data-url="https://joaopmattos.github.io/template-academia-luta/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-academia-2.jpg" alt="Gym template on mobile"
+                        data-url="https://joaopmattos.github.io/template-academia-luta/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-academia-3.jpg" alt="Gym template: classes"
+                        data-url="https://joaopmattos.github.io/template-academia-luta/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-academia-4.jpg" alt="Gym template: weekly schedule"
+                        data-url="https://joaopmattos.github.io/template-academia-luta/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-academia-5.jpg" alt="Gym template: how to start"
+                        data-url="https://joaopmattos.github.io/template-academia-luta/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-academia-6.jpg" alt="Gym template: class page"
+                        data-url="https://joaopmattos.github.io/template-academia-luta/">
+                </div>
+                <div class="work-body">
+                    <span class="work-tag">
+                        <span class="lang-en">Website · Template</span>
+                        <span class="lang-pt" style="display: none;">Site · Template</span>
+                    </span>
+                    <h2 class="work-description">
+                        <span class="lang-en">Martial arts gym template</span>
+                        <span class="lang-pt" style="display: none;">Template para academias</span>
+                    </h2>
+                    <p class="work-details">
+                        <span class="lang-en">Dark, high-energy site for a Muay Thai and Jiu-Jitsu gym with several
+                            locations, built for a real client and kept as a base for other gyms and studios.</span>
+                        <span class="lang-pt" style="display: none;">Site escuro e cheio de energia para academia de
+                            Muay Thai e Jiu-Jitsu com várias unidades, feito para um cliente real e mantido como base
+                            para outras academias e estúdios.</span>
+                    </p>
+                    <ul class="work-highlights">
+                        <li>
+                            <span class="lang-en">Weekly schedule grid that highlights today and a "next class"
+                                badge that updates on its own</span>
+                            <span class="lang-pt" style="display: none;">Grade de horários que destaca o dia de hoje e
+                                selo de "próxima aula" que se atualiza sozinho</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">Page per class type and per location, ready for local search</span>
+                            <span class="lang-pt" style="display: none;">Página por modalidade e por unidade, pronta
+                                para busca local</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">On mobile the schedule scrolls sideways and Instagram/WhatsApp stay
+                                pinned at the bottom</span>
+                            <span class="lang-pt" style="display: none;">No celular a grade rola para o lado e
+                                Instagram/WhatsApp ficam fixos no rodapé</span>
+                        </li>
+                    </ul>
+                    <ul class="work-stack" aria-label="Stack">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>SEO</li>
+                        <li>Responsive</li>
+                    </ul>
+                    <div class="work-actions">
+                        <a href="https://joaopmattos.github.io/template-academia-luta/" target="_blank" rel="noopener"
+                            class="btn-pill">
+                            <span class="btn-label"><span class="lang-en">Live site</span><span class="lang-pt"
+                                    style="display: none;">Ver site</span></span>
+                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="https://github.com/JoaoPmattos/template-academia-luta" target="_blank" rel="noopener"
+                            class="btn-ghost"><i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span class="lang-en">Code</span><span class="lang-pt" style="display: none;">Código</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== TEMPLATE ADVOCACIA (sem marca) ===== -->
+            <article class="work-card glass" data-category="websites" data-reveal>
+                <div class="carousel" data-gallery="tpl-advocacia">
+                    <button class="carousel-btn prev-btn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next-btn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-advocacia-1.jpg" alt="Law firm template: hero section"
+                        data-url="https://joaopmattos.github.io/template-advocacia/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-advocacia-2.jpg" alt="Law firm template on mobile"
+                        data-url="https://joaopmattos.github.io/template-advocacia/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-advocacia-3.jpg" alt="Law firm template: practice areas"
+                        data-url="https://joaopmattos.github.io/template-advocacia/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-advocacia-4.jpg" alt="Law firm template: how the first meeting works"
+                        data-url="https://joaopmattos.github.io/template-advocacia/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-advocacia-5.jpg" alt="Law firm template: practice area page"
+                        data-url="https://joaopmattos.github.io/template-advocacia/">
+                    <img loading="lazy" decoding="async" src="./src/works/tpl-advocacia-6.jpg" alt="Law firm template: social security highlight"
+                        data-url="https://joaopmattos.github.io/template-advocacia/">
+                </div>
+                <div class="work-body">
+                    <span class="work-tag">
+                        <span class="lang-en">Website · Template</span>
+                        <span class="lang-pt" style="display: none;">Site · Template</span>
+                    </span>
+                    <h2 class="work-description">
+                        <span class="lang-en">Law firm website template</span>
+                        <span class="lang-pt" style="display: none;">Template para advocacia</span>
+                    </h2>
+                    <p class="work-details">
+                        <span class="lang-en">Sober navy and gold site for lawyers and law firms, with one page per
+                            practice area and an informative tone that follows the Brazilian Bar's advertising
+                            rules.</span>
+                        <span class="lang-pt" style="display: none;">Site sóbrio em azul-marinho e dourado para
+                            advogados e escritórios, com uma página por área de atuação e tom informativo, dentro das
+                            regras de publicidade da OAB.</span>
+                    </p>
+                    <ul class="work-highlights">
+                        <li>
+                            <span class="lang-en">Practice area pages explaining when to seek help, what to bring and
+                                common questions</span>
+                            <span class="lang-pt" style="display: none;">Páginas por área explicando quando procurar
+                                ajuda, o que levar e as dúvidas mais comuns</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">First meeting explained as a connected timeline, plus FAQ with
+                                structured data</span>
+                            <span class="lang-pt" style="display: none;">Primeiro atendimento explicado em linha do
+                                tempo conectada, mais FAQ com dados estruturados</span>
+                        </li>
+                        <li>
+                            <span class="lang-en">No promises of results or prices, following OAB Provimento
+                                205/2021</span>
+                            <span class="lang-pt" style="display: none;">Sem promessa de resultado nem preços,
+                                seguindo o Provimento 205/2021 da OAB</span>
+                        </li>
+                    </ul>
+                    <ul class="work-stack" aria-label="Stack">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>SEO</li>
+                        <li>Responsive</li>
+                    </ul>
+                    <div class="work-actions">
+                        <a href="https://joaopmattos.github.io/template-advocacia/" target="_blank" rel="noopener"
+                            class="btn-pill">
+                            <span class="btn-label"><span class="lang-en">Live site</span><span class="lang-pt"
+                                    style="display: none;">Ver site</span></span>
+                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="https://github.com/JoaoPmattos/template-advocacia" target="_blank" rel="noopener"
+                            class="btn-ghost"><i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span class="lang-en">Code</span><span class="lang-pt" style="display: none;">Código</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== FIGUREARTS ===== -->
+            <article class="work-card glass" data-category="websites" data-reveal>
+                <div class="carousel" data-gallery="actionfigures">
+                    <button class="carousel-btn prev-btn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next-btn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <img loading="lazy" decoding="async" src="./src/works/actionfigures-v2.jpg" alt="FigureArts store, redesigned version"
+                        data-url="https://joaopmattos.github.io/figurearts-loja/">
+                    <img loading="lazy" decoding="async" src="./src/works/actionfigures-v2-2.jpg" alt="FigureArts weekly highlights"
+                        data-url="https://joaopmattos.github.io/figurearts-loja/">
+                    <img loading="lazy" decoding="async" src="./src/works/actionfigures-v2-3.jpg" alt="FigureArts pre-order with countdown"
+                        data-url="https://joaopmattos.github.io/figurearts-loja/">
+                    <img loading="lazy" decoding="async" src="./src/works/actionfigures-v2-4.jpg" alt="FigureArts full catalog with filters"
+                        data-url="https://joaopmattos.github.io/figurearts-loja/">
+                    <img loading="lazy" decoding="async" src="./src/works/actionfigures-v2-mobile.jpg" alt="FigureArts on mobile"
+                        data-url="https://joaopmattos.github.io/figurearts-loja/">
+                    <!-- comparador antes/depois: aparece ao clicar no botão -->
+                    <div class="compare" style="--pos: 50%;" hidden>
+                        <img decoding="async" class="compare-img" src="./src/works/actionfigures-v2.jpg" alt="FigureArts, new version">
+                        <div class="compare-before">
+                            <img decoding="async" class="compare-img" src="./src/works/actionfigures.jpg" alt="FigureArts, first version">
+                        </div>
+                        <span class="compare-label is-before"><span class="lang-en">Before</span><span class="lang-pt"
+                                style="display: none;">Antes</span></span>
+                        <span class="compare-label is-after"><span class="lang-en">After</span><span class="lang-pt"
+                                style="display: none;">Depois</span></span>
+                        <span class="compare-handle" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
+                        <input type="range" class="compare-range" min="0" max="100" value="50"
+                            aria-label="Before and after comparison">
+                    </div>
+                    <button type="button" class="compare-toggle" aria-pressed="false">
+                        <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+                        <span class="lang-en">Before / After</span><span class="lang-pt" style="display: none;">Antes /
+                            Depois</span>
+                    </button>
+                </div>
+                <div class="work-body">
+                    <span class="work-tag">
+                        <span class="lang-en">Website · Store · Redesign</span>
+                        <span class="lang-pt" style="display: none;">Site · Loja · Redesign</span>
+                    </span>
+                    <h2 class="work-description">FigureArts</h2>
+                    <p class="work-details">
+                        <span class="lang-en">Collectible statue store, redesigned from my first version: hero
+                            slider, pre-order countdown, catalog with search and filters, cart and favorites saved in
+                            the browser, and orders sent through WhatsApp.</span>
+                        <span class="lang-pt" style="display: none;">Loja de estátuas colecionáveis, redesenhada a
+                            partir da minha primeira versão: slider no topo, pré-venda com contagem regressiva, catálogo
+                            com busca e filtros, carrinho e favoritos salvos no navegador e pedido pelo WhatsApp.</span>
+                    </p>
+                    <ul class="work-stack" aria-label="Stack">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                    <div class="work-actions">
+                        <a href="https://joaopmattos.github.io/figurearts-loja/" target="_blank"
+                            rel="noopener" class="btn-pill">
+                            <span class="btn-label"><span class="lang-en">Live site</span><span class="lang-pt"
+                                    style="display: none;">Ver site</span></span>
+                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="https://github.com/JoaoPmattos/figurearts-loja" target="_blank"
+                            rel="noopener" class="btn-ghost"><i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <span class="lang-en">Code</span><span class="lang-pt" style="display: none;">Código</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== PANELVERSE ===== -->
+            <article class="work-card glass" data-category="websites" data-reveal>
+                <div class="carousel" data-gallery="panelverse">
+                    <button class="carousel-btn prev-btn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next-btn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <img loading="lazy" decoding="async" src="./src/works/panelverse.jpg" alt="PanelVerse Android app screens">
+                    <img loading="lazy" decoding="async" src="./src/works/panelverse-2.jpg" alt="PanelVerse book reader and reading settings">
+                    <!-- comparador antes/depois: aparece ao clicar no botão -->
+                    <div class="compare" style="--pos: 50%;" hidden>
+                        <img decoding="async" class="compare-img" src="./src/works/panelverse.jpg" alt="PanelVerse, current app">
+                        <div class="compare-before">
+                            <img decoding="async" class="compare-img" src="./src/works/panelverse-v1.jpg" alt="WebReader, first version">
+                        </div>
+                        <span class="compare-label is-before"><span class="lang-en">Before</span><span class="lang-pt"
+                                style="display: none;">Antes</span></span>
+                        <span class="compare-label is-after"><span class="lang-en">After</span><span class="lang-pt"
+                                style="display: none;">Depois</span></span>
+                        <span class="compare-handle" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
+                        <input type="range" class="compare-range" min="0" max="100" value="50"
+                            aria-label="Before and after comparison">
+                    </div>
+                    <button type="button" class="compare-toggle" aria-pressed="false">
+                        <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+                        <span class="lang-en">Before / After</span><span class="lang-pt" style="display: none;">Antes /
+                            Depois</span>
+                    </button>
+                </div>
+                <div class="work-body">
+                    <span class="work-tag">
+                        <span class="lang-en">Android app · Reader · Redesign</span>
+                        <span class="lang-pt" style="display: none;">App Android · Leitor · Redesign</span>
+                    </span>
+                    <h2 class="work-description">PanelVerse</h2>
+                    <p class="work-details">
+                        <span class="lang-en">Offline reader for comics, manga, PDFs and e-books that runs entirely on
+                            the phone. It started as a web app with a Node server (WebReader) and became an Android app:
+                            single, double and webtoon reading modes, highlights and notes, reading stats, themes and
+                            free public-domain classics.</span>
+                        <span class="lang-pt" style="display: none;">Leitor offline de HQs, mangás, PDFs e livros que
+                            roda todo no celular. Começou como app web com servidor Node (WebReader) e virou app Android:
+                            leitura em página única, dupla e webtoon, grifos e anotações, estatísticas de leitura, temas
+                            e clássicos em domínio público.</span>
+                    </p>
+                    <ul class="work-stack" aria-label="Stack">
+                        <li>JavaScript</li>
+                        <li>Capacitor</li>
+                        <li>IndexedDB</li>
+                        <li>PWA</li>
+                    </ul>
+                    <div class="work-actions">
+                        <span class="work-note"><i class="fa-brands fa-android" aria-hidden="true"></i>
+                            <span class="lang-en">Android · alpha in testing</span><span class="lang-pt"
+                                style="display: none;">Android · versão alpha em testes</span>
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== FIGMA ===== -->
+            <article class="work-card glass" data-category="design" data-reveal>
+                <div class="carousel" data-gallery="portfolio">
                     <button class="carousel-btn prev-btn" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
                     <button class="carousel-btn next-btn" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
 
-                    <img src="./src/marvel WIKI2.png" alt="Marvel WIKI"
-                        data-url="https://joaopmattos.github.io/SITE---Wiki-Marvel/">
-                    <img src="./src/marvel WIKI3.png" alt="Marvel WIKI"
-                        data-url="https://joaopmattos.github.io/SITE---Wiki-Marvel/">
-                    <img src="./src/page_odonto.png" alt="Odonto Clinic - Landing Page"
-                        data-url="https://joaopmattos.github.io/dentista-landpage/">
-                    <img src="./src/adv_page.png" alt="VLV Advogados - Landing Page"
-                        data-url="https://joaopmattos.github.io/advogados-landpage/">
+                    <img loading="lazy" decoding="async" src="./src/works/primeiro-portfolio.jpg" alt="Portfolio prototype in Figma"
+                        data-url="https://www.figma.com/proto/waEC27iJDYARuq4zOUA5nm/Portfolio--Atualizado-?t=BQZooocQI93o0V8q-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&node-id=22-48&starting-point-node-id=22%3A19">
+                    <img loading="lazy" decoding="async" src="./src/works/colegio-vencer.jpg" alt="School login screen prototype — Colégio Vencer"
+                        data-url="https://www.figma.com/proto/4NVvVl0W5haOUJn0XlW9Op/PIM-V?node-id=16-29&p=f&t=NpfgNiH4lIN0AuuY-1&scaling=contain&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=22%3A83">
+                    <img loading="lazy" decoding="async" src="./src/works/figma-marvel.jpg" alt="Marvel home page prototype"
+                        data-url="https://www.figma.com/proto/l7bp9zjYEkn7BypgalVTOG/Pagina-da-Marvel--Atualizado-?node-id=1-3&t=ThkUXuPuMcqBf9SH-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A3">
+                    <img loading="lazy" decoding="async" src="./src/works/pizzaria.jpg" alt="Pizzeria home page prototype"
+                        data-url="https://www.figma.com/proto/WKouMWsYoSCuYPx04kRvpx/Pizzaria-Celia--Atualizado-?node-id=3-2&p=f&t=2YXCZ6teEvLGMMGJ-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A2">
                 </div>
-                <p class="work-description">
-                    <span class="lang-en">Web Development Collection</span>
-                    <span class="lang-pt" style="display: none;">Coleção de Desenvolvimento Web</span>
-                </p>
-                <p class="work-details">
-                    <span class="lang-en">Live, shipped websites — from a fan site to real landing pages for
-                        clients.</span>
-                    <span class="lang-pt" style="display: none;">Sites publicados e em produção — de um fã-site a
-                        páginas reais para clientes.</span>
-                </p>
-                <a href="#" target="_blank" class="btn-pill">
-                    <span class="btn-label">
-                        <span class="lang-en">Visit Website</span>
-                        <span class="lang-pt" style="display: none;">Visitar Site</span>
-                    </span>
-                    <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-            </div>
+                <div class="work-body">
+                    <span class="work-tag">UI / UX · Figma</span>
+                    <h2 class="work-description">
+                        <span class="lang-en">Figma Prototypes</span>
+                        <span class="lang-pt" style="display: none;">Protótipos no Figma</span>
+                    </h2>
+                    <p class="work-details">
+                        <span class="lang-en">Clickable prototypes I design before coding: login screens, home
+                            pages and full layouts, focused on usability. The button opens the prototype of the
+                            current slide.</span>
+                        <span class="lang-pt" style="display: none;">Protótipos navegáveis que desenho antes de
+                            codar: telas de login, páginas iniciais e layouts completos, com foco em usabilidade. O
+                            botão abre o protótipo do slide atual.</span>
+                    </p>
+                    <ul class="work-stack" aria-label="Stack">
+                        <li>Figma</li>
+                        <li>UI</li>
+                        <li>UX</li>
+                        <li>Prototyping</li>
+                    </ul>
+                    <div class="work-actions">
+                        <a href="#" target="_blank" rel="noopener" class="btn-pill" data-follow-slide>
+                            <span class="btn-label">
+                                <span class="lang-en">Open prototype</span>
+                                <span class="lang-pt" style="display: none;">Abrir protótipo</span>
+                            </span>
+                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
 
         </div>
 
@@ -197,9 +604,10 @@
                 <span class="lang-pt" style="display: none;">Vamos nos Conectar</span>
             </h2>
             <p class="works-footer-text">
-                <span class="lang-en">Have a project in mind? Reach out through any of these.</span>
-                <span class="lang-pt" style="display: none;">Tem um projeto em mente? Me chame por qualquer um
-                    desses.</span>
+                <span class="lang-en">Looking for a front-end developer, or have a project in mind? Reach out through
+                    any of these.</span>
+                <span class="lang-pt" style="display: none;">Procurando um desenvolvedor front-end ou tem um projeto em
+                    mente? Me chame por qualquer um desses.</span>
             </p>
 
             <div class="icons-container">
@@ -219,13 +627,33 @@
                     <span class="icon-label">GitHub</span>
                 </div>
                 <div class="icon-group">
-                    <a href="https://www.linkedin.com/in/jo%C3%A3opereiraa/" target="_blank" class="icon-link"><img
+                    <a href="https://www.linkedin.com/in/joaopmattosdev/" target="_blank" class="icon-link"><img
                             src="./icons/linkedin.svg" alt="LinkedIn" class="contact-icon"></a>
                     <span class="icon-label">LinkedIn</span>
                 </div>
             </div>
         </div>
     </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="index.html" class="footer-brand">João Pedro</a>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="about.html"><span class="lang-en">About</span><span class="lang-pt" style="display: none;">Sobre</span></a>
+                <a href="works.html"><span class="lang-en">Works</span><span class="lang-pt" style="display: none;">Trabalhos</span></a>
+                <a href="contact.html"><span class="lang-en">Contact</span><span class="lang-pt" style="display: none;">Contato</span></a>
+            </nav>
+            <div class="footer-social">
+                <a href="https://github.com/JoaoPmattos" target="_blank" rel="noopener" aria-label="GitHub"><img src="./icons/github.svg" alt=""></a>
+                <a href="https://www.linkedin.com/in/joaopmattosdev/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="./icons/linkedin.svg" alt=""></a>
+                <a href="mailto:joaopedro272004@hotmail.com" aria-label="Email"><img src="./icons/email.svg" alt=""></a>
+            </div>
+        </div>
+        <p class="footer-note">
+            <span class="lang-en">&copy; 2026 João Pedro &middot; Hand-coded in HTML, CSS and JavaScript, no framework.</span>
+            <span class="lang-pt" style="display: none;">&copy; 2026 João Pedro &middot; Feito à mão em HTML, CSS e JavaScript, sem framework.</span>
+        </p>
+    </footer>
 
     <script src="JavaScriptMain.js"></script>
     <script src="JavaScriptWorks.js"></script>
