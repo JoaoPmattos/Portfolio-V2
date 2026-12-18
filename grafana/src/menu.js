@@ -1,56 +1,29 @@
 /* MENU — home do Grafana do portfólio (tela cheia, padrão MENU visual)
-   Fundo com feixes de luz, brilhos e partículas; cards em 2 grupos que entram em cascata,
-   inclinam seguindo o cursor e abrem o painel. Animação de entrada só na 1ª carga. */
+   Fundo com feixes de luz, brilhos e partículas. No centro, o resumo ao vivo (relógio, visão geral,
+   cada painel e alertas); à direita, botões rápidos em 2 grupos que abrem os painéis.
+   Animação de entrada só na 1ª carga. */
 (function () {
   var GRUPOS = [
     { n: '01', nome: 'INFRAESTRUTURA', sub: 'SERVIDORES, LINKS E ROTEADORES', cards: [
-      { uid: 'pf-servidores', ico: 'servidor', cor: '#22d3ee', tit: 'SERVIDORES', pasta: 'MONITORAMENTO DE SERVIDORES', mini: 'linha',
-        txt: 'CPU, memória, disco e alertas de 20 hosts em 4 ambientes, com detalhe de cada host em modal.', fatos: [['20', 'HOSTS'], ['4', 'AMBIENTES'], ['5', 'KPIS']] },
-      { uid: 'pf-rede', ico: 'roteador', cor: '#7c5cff', tit: 'REDE E ROTEADORES', pasta: 'MONITORAMENTO DE REDE', mini: 'linha',
-        txt: 'Tráfego de entrada e saída, latência por destino e ocupação de links em 4 sites.', fatos: [['12', 'EQUIPAMENTOS'], ['4', 'SITES'], ['6', 'DESTINOS']] }
+      { uid: 'pf-servidores', ico: 'servidor', cor: '#22d3ee', tit: 'SERVIDORES', pasta: 'MONITORAMENTO DE SERVIDORES' },
+      { uid: 'pf-rede', ico: 'roteador', cor: '#7c5cff', tit: 'REDE E ROTEADORES', pasta: 'MONITORAMENTO DE REDE' }
     ] },
     { n: '02', nome: 'NEGÓCIO E IA', sub: 'VENDAS E CONSUMO DE MODELOS', cards: [
-      { uid: 'pf-vendas', ico: 'carrinho', cor: '#ff5c5c', tit: 'VENDAS E-COMMERCE', pasta: 'MONITORAMENTO DE VENDAS', mini: 'barra',
-        txt: 'Faturamento por hora em colunas 2.5D, categorias em pizza 2.5D, produtos campeões e pedidos.', fatos: [['3', 'CANAIS'], ['5', 'CATEGORIAS'], ['12', 'PRODUTOS']] },
-      { uid: 'pf-tokens', ico: 'raio', cor: '#e86ad6', tit: 'CONSUMO DE TOKENS · IA', pasta: 'MONITORAMENTO DE IA', mini: 'barra',
-        txt: 'Tokens de entrada, saída e cache, custo por modelo e por projeto, e as últimas requisições.', fatos: [['3', 'MODELOS'], ['8', 'PROJETOS'], ['US$', 'CUSTO']] }
+      { uid: 'pf-vendas', ico: 'carrinho', cor: '#ff5c5c', tit: 'VENDAS E-COMMERCE', pasta: 'MONITORAMENTO DE VENDAS' },
+      { uid: 'pf-tokens', ico: 'raio', cor: '#e86ad6', tit: 'CONSUMO DE TOKENS · IA', pasta: 'MONITORAMENTO DE IA' }
     ] }
   ];
   var STACK = ['GRAFANA 12', 'HTML GRAPHICS', 'SVG', 'JAVASCRIPT', 'CSS'];
+  var ROT = { ok: 'TUDO OK', aten: 'ATENÇÃO', crit: 'CRÍTICO' };
   var R = htmlNode, raiz = K.$('#pf');
   if (!raiz) return;
 
-  /* ---------- miniaturas ---------- */
-  function mini(c, i) {
-    var X = K.janela(24);
-    var y = X.map(function (t) { return K.v(i * 13 + 5, t, 25, 90, .08); });
-    if (c.mini === 'barra') {
-      var W = 220, H = 56, n = 12, w = W / n * .62, dx = 5, dy = 3, s = '';
-      var mn = Math.min.apply(null, y), mx = Math.max.apply(null, y), amp = (mx - mn) || 1;
-      for (var k = 0; k < n; k++) {
-        var v = (.3 + .7 * (y[k * 2] - mn) / amp) * (H - 10), x = k * W / n + 2;
-        s += '<g class="mn-cx" style="--i:' + k + '">' + K.caixa(x, H - v, w, v, dx, dy, c.cor) + '</g>';
-      }
-      return '<svg viewBox="0 -4 ' + (W + 8) + ' ' + (H + 4) + '" preserveAspectRatio="none">' + s + '</svg>';
-    }
-    var N = y.length, d = y.map(function (v, k) { return (k ? 'L' : 'M') + (k * 220 / (N - 1)).toFixed(1) + ' ' + (54 - v / 100 * 48).toFixed(1); }).join(' ');
-    return '<svg viewBox="0 0 220 56" preserveAspectRatio="none"><path d="' + d + ' L220 56 L0 56Z" fill="' + c.cor + '" opacity=".14"/>' +
-      '<path class="mn-trilha" pathLength="1000" d="' + d + '" fill="none" stroke="' + c.cor + '" stroke-width="2" vector-effect="non-scaling-stroke"/>' +
-      '<circle class="mn-pt" cx="220" cy="' + (54 - y[N - 1] / 100 * 48).toFixed(1) + '" r="3.2" fill="' + c.cor + '"/></svg>';
-  }
-
   function card(c, i, gi) {
     var ord = gi * 2 + (i % 2);
-    var corpo = '<div class="mn-c-top"><span class="mn-ic">' + K.ico(c.ico) + '</span><span class="mn-num">0' + (ord + 1) + '</span></div>' +
-      '<div class="mn-c-tit">' + K.esc(c.tit) + '</div><div class="mn-c-pasta">' + K.esc(c.pasta) + '</div>' +
-      '<p class="mn-c-txt">' + K.esc(c.txt) + '</p>';
-    if (c.uid) {
-      corpo += '<div class="mn-fatos">' + c.fatos.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>' +
-        '<div class="mn-mini" data-m="' + ord + '"></div>';
-    }
-    corpo += '<div class="mn-cta"><span>ABRIR PAINEL</span><i>→</i></div>';
-    return '<button class="mn-card" data-ord="' + ord + '" style="--c:' + c.cor + ';--i:' + ord + '">' +
-      '<span class="mn-brilho"></span>' + corpo + '</button>';
+    return '<button class="mn-card" data-uid="' + c.uid + '" style="--c:' + c.cor + ';--i:' + ord + '">' +
+      '<span class="mn-brilho"></span><span class="mn-ic">' + K.ico(c.ico) + '</span>' +
+      '<span class="mn-c-nome"><span class="mn-c-tit">' + K.esc(c.tit) + '</span><span class="mn-c-pasta">' + K.esc(c.pasta) + '</span><span class="mn-c-info">–</span></span>' +
+      '<span class="mn-st"><i></i><b></b></span><span class="mn-seta">→</span></button>';
   }
 
   function montar() {
@@ -67,15 +40,28 @@
         return '<path d="' + d + '" class="base"/><path d="' + d + '" class="luz" style="--k:' + k + '"/>';
       }).join('') + '</svg><div class="mn-parts">' + parts + '</div><div class="mn-marca">JP</div></div>' +
       '<div class="mn-app">' +
-      '<header class="mn-top"><div class="mn-logo"><span class="pf-selo">JP</span><div><b>DATA LAB</b><span>PORTFÓLIO · DADOS SIMULADOS</span></div></div>' +
-      '<div class="mn-tit"><span class="k">CENTRAL DE</span><h1>MONITORAMENTO</h1><span class="ln"></span><span class="s">ESCOLHA UM PAINEL PARA ABRIR</span></div>' +
-      '<div class="mn-dir"><button class="mn-ajuda" type="button" title="Como foi feito" aria-label="Como foi feito">?</button>' +
-      '<div class="mn-rel"><b class="h">--:--:--</b><span class="d"></span></div></div></header>' +
-      '<main class="mn-grupos">' + GRUPOS.map(function (g, gi) {
+      '<aside class="mn-lado">' +
+        '<div class="mn-cab"><div class="mn-marca-tit">' +
+          '<div class="mn-logo"><span class="pf-selo">JP</span><div><b>DATA LAB</b><span>PORTFÓLIO · DADOS SIMULADOS</span></div></div>' +
+          '<div class="mn-tit"><span class="k">CENTRAL DE</span><h1>MONITORAMENTO</h1><span class="ln"></span><span class="s">DATA LAB · DADOS SIMULADOS · ESCOLHA UM PAINEL AO LADO</span></div></div>' +
+          '<div class="mn-rel"><b class="h">--:--:--</b><span class="d"></span></div></div>' +
+        '<div class="mn-geral"><span class="mn-rot">VISÃO GERAL · 4 PAINÉIS</span><div class="mn-cont">' +
+          ['ok', 'aten', 'crit'].map(function (k) {
+            return '<div class="' + k + '" data-k="' + k + '" role="button" tabindex="0" title="Ver os painéis ' + ROT[k].toLowerCase() + '"><b>0</b><span>' + ROT[k] + '</span></div>';
+          }).join('') + '</div></div>' +
+        '<div class="mn-feed"><div class="mn-agora"><span class="mn-rot">AGORA EM CADA PAINEL</span><ul></ul></div>' +
+          '<div class="mn-alertas"><span class="mn-rot">ALERTAS EM DESTAQUE</span><ul></ul></div></div>' +
+        '<div class="mn-lado-pe"><span class="vivo">AO VIVO · ATUALIZA A CADA 1 MIN</span>' +
+        '<div class="mn-botoes"><button class="mn-ajuda" type="button" aria-label="Como foi feito" title="Como foi feito"><i>?</i><span><em>COMO FOI FEITO</em></span></button>' +
+        '<button class="mn-recolher" type="button" aria-pressed="false"><i>‹</i><span><em>SÓ AS PASTAS</em></span></button></div>' +
+        '<span class="assin">FEITO POR JOÃO PEREIRA</span></div>' +
+      '</aside>' +
+      '<main class="mn-grupos"><div class="mn-hub">' +
+        '<div class="mn-logo"><span class="pf-selo">JP</span><div><b>CENTRAL DE MONITORAMENTO</b><span>DATA LAB · DADOS SIMULADOS</span></div></div>' +
+        '<div class="mn-rel"><b class="h">--:--:--</b><span class="d"></span></div></div>' + GRUPOS.map(function (g, gi) {
         return '<section class="mn-grupo" style="--g:' + gi + '"><div class="mn-g-cab"><span class="n">' + g.n + '</span><div><b>' + g.nome + '</b><span>' + g.sub + '</span></div><i></i></div>' +
           '<div class="mn-cards">' + g.cards.map(function (c, i) { return card(c, i, gi); }).join('') + '</div></section>';
       }).join('') + '</main>' +
-      '<footer class="mn-rod"><span class="vivo">AO VIVO · ATUALIZA A CADA 1 MIN</span><span>HTML GRAPHICS · SVG · JAVASCRIPT</span><span>DADOS FICTÍCIOS GERADOS NO NAVEGADOR</span><span class="assin">FEITO POR JOÃO PEREIRA</span></footer>' +
       '</div></div>';
     raiz.className = 'pf mn-raiz anim';
     raiz.innerHTML = html;
@@ -100,6 +86,55 @@
     });
     R.__mnLista = lista;
 
+    /* recolher: logo e relógio vão para o centro com as pastas em 2×2; a lateral fica só com os problemas (a escolha fica salva) */
+    var app = K.$('.mn-app', raiz), btRec = K.$('.mn-recolher', raiz);
+    function recolher(on, anima) {
+      app.classList.toggle('recolhido', on);
+      btRec.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btRec.title = on ? 'Mostrar a central de monitoramento' : 'Recolher a central e ver só as pastas';
+      K.txt(btRec.querySelector('i'), on ? '›' : '‹');
+      K.txt(btRec.querySelector('em'), on ? 'MOSTRAR RESUMO' : 'SÓ AS PASTAS');
+      btRec.setAttribute('aria-label', on ? 'Mostrar resumo' : 'Só as pastas');
+      if (anima) { app.classList.remove('troca'); void app.offsetWidth; app.classList.add('troca'); setTimeout(function () { app.classList.remove('troca'); }, 1100); }
+    }
+    recolher(true, false);   /* sempre abre no modo menu (pastas no centro) */
+    btRec.addEventListener('click', function () { recolher(!app.classList.contains('recolhido'), true); });
+
+    /* alertas: clicar (ou Enter) abre o painel do alerta */
+    var ulAl = K.$('.mn-alertas ul', raiz), irAlerta = function (e) {
+      var li = e.target.closest('li[data-uid]'); if (li) window.top.location.href = K.link(li.getAttribute('data-uid'));
+    };
+    ulAl.addEventListener('click', irAlerta);
+    ulAl.addEventListener('keydown', function (e) { if (e.key === 'Enter') irAlerta(e); });
+
+    /* contadores: clicar abre um modal com o que está ok, em atenção e crítico */
+    K.$$('.mn-cont > div', raiz).forEach(function (el) {
+      var abre = function () { modalStatus(el.getAttribute('data-k')); };
+      el.addEventListener('click', abre);
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); } });
+    });
+    function modalStatus(k) {
+      var d = R.__mnRes; if (!d) return;
+      var m = K.modal('VISÃO GERAL DOS PAINÉIS', '<div class="mn-ms"><div class="mn-ms-abas">' + ['crit', 'aten', 'ok'].map(function (s) {
+        return '<button type="button" data-st="' + s + '" data-k="' + s + '"><i></i>' + ROT[s] + '<b>' + d.porSt[s].length + '</b></button>';
+      }).join('') + '</div><ul class="mn-ms-lista"></ul></div>', 'atividade');
+      m.classList.add('mn-ms-modal');
+      var ul = K.$('.mn-ms-lista', m);
+      function mostra(s) {
+        K.$$('.mn-ms-abas button', m).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === s); });
+        var itens = d.porSt[s];
+        ul.innerHTML = itens.length ? itens.map(function (p) {
+          return '<li data-st="' + s + '"><div class="mn-ms-cab"><i></i><b>' + K.esc(p.nome) + '</b><em>' + K.esc(p.selo) + '</em></div>' +
+            (p.alertas.length ? '<ol>' + p.alertas.map(function (a) { return '<li data-st="' + a[0] + '">' + K.esc(a[1] + ' · ' + a[2]) + '</li>'; }).join('') + '</ol>'
+              : '<p>' + K.esc(p.dest) + '</p><p class="nada">NENHUM ALERTA NESTE PAINEL</p>') +
+            '<button type="button" class="mn-ms-ir" data-uid="' + p.uid + '">ABRIR PAINEL →</button></li>';
+        }).join('') : '<li class="vazio">NENHUM PAINEL ' + (s === 'ok' ? 'TUDO OK' : 'EM ' + ROT[s]) + ' AGORA</li>';
+        K.$$('.mn-ms-ir', ul).forEach(function (b) { b.addEventListener('click', function () { window.top.location.href = K.link(b.getAttribute('data-uid')); }); });
+      }
+      K.$$('.mn-ms-abas button', m).forEach(function (b) { b.addEventListener('click', function () { mostra(b.getAttribute('data-k')); }); });
+      mostra(k);
+    }
+
     /* botão ? — como foi feito + código-fonte (demo) ou lista completa (Grafana) */
     K.$('.mn-ajuda', raiz).addEventListener('click', function () {
       var link = window.PF_DEMO && window.PF_DEMO.codigo
@@ -121,7 +156,7 @@
         ['#7c5cff', 'RESPONSIVO', 'No celular os painéis se reorganizam empilhados.'],
         ['#22d3ee', 'DADOS', 'Simulados e determinísticos: o mesmo minuto gera sempre o mesmo valor.']];
       K.modal('COMO FOI FEITO', '<div class="mn-sobre">' +
-        '<p class="intro">Dashboards que fiz para o portfólio, no mesmo padrão visual que uso no trabalho com Grafana, sem nenhuma biblioteca de gráficos.</p>' + topo +
+        '<p class="intro">Projeto pessoal: dashboards feitos para o portfólio, com marca fictícia e dados simulados, sem nenhuma biblioteca de gráficos. O menu segue a identidade visual do meu portfólio.</p>' + topo +
         '<div class="mn-dest">' + dest.map(function (d) { return '<div style="--c:' + d[0] + '"><b>' + d[1] + '</b><span>' + d[2] + '</span></div>'; }).join('') + '</div>' +
         '<div class="mn-pe"><div class="mn-stack">' + STACK.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' + link + '</div></div>', 'ajuda');
     });
@@ -129,17 +164,35 @@
 
   if (raiz.__montado !== 'menu') { montar(); raiz.__montado = 'menu'; }
 
-  /* miniaturas (refresh troca sem piscar) */
-  K.$$('.mn-mini', raiz).forEach(function (el) { var k = +el.getAttribute('data-m'); K.set(el, mini(R.__mnLista[k], k)); });
+  /* números ao vivo: os mesmos cálculos dos painéis (DADOS.resumo) */
+  var RES = DADOS.resumo(K.agora()), NOME = {}, conta = { ok: 0, aten: 0, crit: 0 }, todos = [], agora = [], porSt = { ok: [], aten: [], crit: [] };
+  R.__mnLista.forEach(function (c) { NOME[c.uid] = c.tit; });
+  K.$$('.mn-card', raiz).forEach(function (el) {
+    var uid = el.getAttribute('data-uid'), x = RES[uid]; if (!x) return;
+    el.setAttribute('data-st', x.st); el.setAttribute('title', NOME[uid] + ' · ' + x.selo); conta[x.st]++;
+    K.txt(K.$('.mn-st b', el), x.selo);
+    K.txt(K.$('.mn-c-info', el), x.nums[0][0] + ' ' + x.nums[0][1]);
+    agora.push('<li data-st="' + x.st + '"><i></i><div><b>' + K.esc(NOME[uid]) + '</b><span>' + K.esc(x.dest[1]) + '</span></div>' +
+      '<p class="mn-ag-n">' + x.nums.map(function (n) { return '<span><b>' + K.esc(n[0]) + '</b><small>' + K.esc(n[1]) + '</small></span>'; }).join('') + '</p><em>' + K.esc(x.selo) + '</em></li>');
+    x.alertas.forEach(function (a) { todos.push([a[0], NOME[uid], a[1] + ' · ' + a[2], uid]); });
+    porSt[x.st].push({ uid: uid, nome: NOME[uid], selo: x.selo, dest: x.dest[1], alertas: x.alertas });
+  });
+  R.__mnRes = { porSt: porSt };
+  ['ok', 'aten', 'crit'].forEach(function (k) { K.txt(K.$('.mn-cont .' + k + ' b', raiz), conta[k]); K.$('.mn-cont .' + k, raiz).classList.toggle('zero', !conta[k]); });
+  K.set(K.$('.mn-agora ul', raiz), agora.join(''));
+  todos.sort(function (a, b) { return (b[0] === 'crit') - (a[0] === 'crit'); });
+  K.set(K.$('.mn-alertas ul', raiz), todos.length ? todos.slice(0, 8).map(function (a) {
+    return '<li data-st="' + a[0] + '" data-uid="' + a[3] + '" tabindex="0" title="Abrir o painel ' + K.esc(a[1]) + '"><i></i><div><b>' + K.esc(a[1]) + '</b><span>' + K.esc(a[2]) + '</span></div><u>→</u></li>';
+  }).join('') : '<li data-st="ok"><i></i><div><b>TUDO CERTO</b><span>NENHUM ALERTA NOS PAINÉIS</span></div></li>');
 
   /* relógio grande pt-BR */
   function tick() {
-    var d = new Date(), h = K.$('.mn-rel .h'), dd = K.$('.mn-rel .d');
-    if (!h) return;
-    K.txt(h, d.toLocaleTimeString('pt-BR'));
+    var d = new Date(), rel = K.$$('.mn-rel');   /* relógio da central e o do centro (modo recolhido) */
+    if (!rel.length) return;
     var sem = d.toLocaleDateString('pt-BR', { weekday: 'long' }).split('-')[0].toUpperCase();
     var mes = d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '').toUpperCase();
-    K.txt(dd, sem + ' · ' + ('0' + d.getDate()).slice(-2) + ' ' + mes + ' ' + d.getFullYear());
+    var hora = d.toLocaleTimeString('pt-BR'), data = sem + ' · ' + ('0' + d.getDate()).slice(-2) + ' ' + mes + ' ' + d.getFullYear();
+    rel.forEach(function (r) { K.txt(r.querySelector('.h'), hora); K.txt(r.querySelector('.d'), data); });
   }
   if (R.__rel) clearInterval(R.__rel);
   R.__rel = setInterval(tick, 1000); tick();

@@ -38,7 +38,7 @@ function painel(d, codigo) {
     options: {
       SVGBaseFix: true, add100Percentage: true, calcsMutation: 'standard', centerAlignContent: false, codeData: '{}',
       css: ler('kit.css') + (d.css ? '\n' + ler(d.css) : ''), dynamicData: true, dynamicFieldDisplayValues: false, dynamicHtmlGraphics: false, dynamicProps: false,
-      html: '<div class="pf" id="pf"></div>', onInit: onInit + (d.init ? '\n' + ler(d.init) : ''), onInitOnResize: false, onRender: ler('kit.js') + '\n\n' + codigo,
+      html: '<div class="pf" id="pf"></div>', onInit: onInit + (d.init ? '\n' + ler(d.init) : ''), onInitOnResize: false, onRender: ler('kit.js') + '\n\n' + ler('dados.js') + '\n\n' + codigo,
       overflow: 'hidden', panelupdateOnMount: true, renderOnMount: true, rootCSS: '', useGrafanaScrollbar: false,
       reduceOptions: { calcs: ['lastNotNull'], fields: '', values: false }
     }
@@ -76,7 +76,7 @@ let js = '/* Gerado por grafana/build.js — não edite à mão. */\nwindow.PF_D
 for (const d of DASHS) {
   js += `\nwindow.PF_DASHS[${JSON.stringify(d.uid)}] = {\n  titulo: ${JSON.stringify(d.titulo)},\n` +
     `  css: ${JSON.stringify(ler('kit.css').replace(/^\uFEFF/, '') + (d.css ? '\n' + ler(d.css) : ''))},\n` +
-    `  render: function (htmlNode, data) {\n${ler('kit.js')}\n\n${ler(d.arq)}\n  }\n};\n`;
+    `  render: function (htmlNode, data) {\n${ler('kit.js')}\n\n${ler('dados.js')}\n\n${ler(d.arq)}\n  }\n};\n`;
 }
 fs.writeFileSync(path.join(DEMO, 'dashboards.js'), js);
 fs.copyFileSync(path.join(__dirname, 'demo.html'), path.join(DEMO, 'index.html'));

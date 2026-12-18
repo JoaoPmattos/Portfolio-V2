@@ -194,6 +194,25 @@
 .pf-modal .cx { width: min(92%, 62rem); height: min(88%, 36rem); display: flex; flex-direction: column; padding: 1rem 1.1rem; border-radius: 1.2rem; background: rgba(8,24,38,.98); border: 1px solid var(--bd); box-shadow: 0 1.5rem 3rem rgba(0,0,0,.6); }
 .pf-modal .cx > .pf-cab .x:hover { background: var(--verm); border-color: var(--verm); color: #fff; }
 .pf-modal .corpo { flex: 1; min-height: 0; display: grid; gap: .7rem; }
+/* modal de ajuda: do tamanho do conteúdo */
+.pf-modal.pf-modal-aj .cx { width: min(92%, 31rem); height: auto; max-height: 88%; overflow-y: auto; }
+.pf-modal.pf-modal-aj .corpo { flex: none; }
+.pf-aj { display: flex; flex-direction: column; gap: .85rem; }
+.pf-aj-sub { align-self: flex-start; font-size: .56rem; font-weight: 800; letter-spacing: .12em; color: var(--azul); padding: .25rem .6rem; border-radius: 999px;
+  background: rgba(56,165,240,.1); border: 1px solid rgba(56,165,240,.35); }
+.pf-modal .pf-aj-o { font-size: .74rem; }
+.pf-aj-sec { display: flex; flex-direction: column; gap: .45rem; }
+.pf-aj-rot { font-size: .56rem; font-weight: 800; letter-spacing: .16em; color: var(--mut); }
+.pf-aj-ler, .pf-aj-usar { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.pf-aj-ler li { --c: var(--azul); display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: .5rem; padding: .45rem .65rem; border-radius: .65rem;
+  background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-left: 3px solid var(--c); transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s; }
+.pf-aj-ler li:hover { transform: translateX(3px); background: color-mix(in srgb, var(--c) 8%, transparent); }
+.pf-aj-ler i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 .45rem var(--c); }
+.pf-aj-ler b { font-size: .6rem; letter-spacing: .1em; color: var(--c); white-space: nowrap; }
+.pf-aj-ler span, .pf-aj-usar li { font-size: .66rem; line-height: 1.5; text-transform: none; font-weight: 500; color: rgba(255,255,255,.82); }
+.pf-aj-usar li { position: relative; padding-left: 1rem; }
+.pf-aj-usar li::before { content: '→'; position: absolute; left: 0; color: var(--azul); font-weight: 800; }
+.pf-aj-pe { padding-top: .6rem; border-top: 1px solid rgba(255,255,255,.08); font-size: .52rem; letter-spacing: .14em; color: var(--mut); }
 .pf-modal p { margin: 0; font-size: .72rem; line-height: 1.6; text-transform: none; color: rgba(255,255,255,.85); font-weight: 500; }
 @keyframes pfFade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -349,5 +368,6 @@
 .pf-tab { table-layout: auto; }
 .pf-tab th, .pf-tab td { white-space: nowrap; }
 .pf-tab th.pf-solto, .pf-tab td.pf-solto { white-space: normal; width: 100%; }
-/* se a tela for baixa e a página da tabela não couber, o painel rola em vez de cortar a última linha */
+/* no celular a tabela pode rolar; no desktop a página já é calculada para caber (regra abaixo) */
 .pf-corpo:has(> .pf-tab) { overflow-y: auto; overflow-x: hidden; }
+@media (min-width: 761px) { .pf-corpo:has(> .pf-tab) { overflow-y: hidden; } }   /* tabelas paginadas: a página já cabe no bloco, sem rolagem */

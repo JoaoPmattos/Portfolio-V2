@@ -142,6 +142,20 @@ var K = (function () {
     return m;
   }
 
+  /* ajuda do "?" de cada bloco: { txt, ler: [[cor, rótulo, texto]], usar: [texto] } (texto simples também vale) */
+  function ajudaHtml(b) {
+    var a = typeof b.ajuda === 'string' ? { txt: b.ajuda } : b.ajuda, h = '<div class="pf-aj">';
+    if (b.sub) h += '<span class="pf-aj-sub">' + esc(b.sub) + '</span>';
+    h += '<p class="pf-aj-o">' + esc(a.txt) + '</p>';
+    if (a.ler) h += '<div class="pf-aj-sec"><span class="pf-aj-rot">COMO LER</span><ul class="pf-aj-ler">' + a.ler.map(function (l) {
+      return '<li style="--c:' + l[0] + '"><i></i><b>' + esc(l[1]) + '</b><span>' + esc(l[2]) + '</span></li>';
+    }).join('') + '</ul></div>';
+    if (a.usar) h += '<div class="pf-aj-sec"><span class="pf-aj-rot">O QUE DÁ PRA FAZER</span><ul class="pf-aj-usar">' + a.usar.map(function (u) {
+      return '<li>' + esc(u) + '</li>';
+    }).join('') + '</ul></div>';
+    return h + '<span class="pf-aj-pe">DADOS SIMULADOS · ATUALIZA A CADA 1 MIN</span></div>';
+  }
+
   /* ---------- montagem ---------- */
   function cabecalho(c) {
     return '<header class="pf-hdr"><div class="pf-marca"><span class="pf-selo">JP</span><div><b>DATA LAB</b><span>DADOS SIMULADOS</span></div>' +
@@ -185,7 +199,7 @@ var K = (function () {
       gr.style.gridTemplateAreas = D.areas; gr.style.gridTemplateColumns = D.colunas; gr.style.gridTemplateRows = D.linhas;
       D.blocos.forEach(function (b) {
         var aj = $('[data-b="' + b.id + '"] .aj');
-        if (aj) aj.addEventListener('click', function () { modal(b.tit, '<p>' + b.ajuda + '</p>', b.ico); });
+        if (aj) aj.addEventListener('click', function () { modal(b.tit, ajudaHtml(b), b.ico).classList.add('pf-modal-aj'); });
       });
       ligaTips(raiz);
       var bar = $('.pf-bar', raiz);
@@ -445,8 +459,31 @@ var K = (function () {
     });
     var solta = media.indexOf(Math.max.apply(null, media));
     function td(c, j) { return '<td' + (j === solta ? ' class="pf-solto"' : '') + '>' + c + '</td>'; }
+    var thead = '<thead><tr>' + cab.map(function (c, j) { return '<th' + (j === solta ? ' class="pf-solto"' : '') + '>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+    var bl = bloco(id);
+    bl.__tabArgs = [id, cab, linhasTab, porPag];
+    /* com paginação não tem rolagem: a página mostra só as linhas que cabem no bloco (no celular o bloco cresce, fica o padrão) */
+    function cabem() {
+      if ((window.matchMedia && matchMedia('(max-width: 760px)').matches) || linhasTab.length < 2) return porPag;
+      var H = el.clientHeight; if (!H) return porPag;
+      var mk = function (k) { var h = '<table class="pf-tab" style="height:auto">' + thead; for (var i = 0; i < k; i++) h += '<tr>' + linhasTab[i].map(td).join('') + '</tr>'; return h + '</tbody></table>'; };
+      el.innerHTML = mk(1); var h1 = el.firstChild.offsetHeight;
+      el.innerHTML = mk(2); var rh = el.firstChild.offsetHeight - h1;
+      el.__h = null;   /* o set() abaixo precisa redesenhar depois da medição */
+      if (rh <= 0) return porPag;
+      return Math.max(1, Math.floor((H - (h1 - rh) - 2) / rh));
+    }
+    porPag = cabem();
+    if (!bl.__roTab && window.ResizeObserver) {
+      var ult = '', tm;
+      bl.__roTab = new ResizeObserver(function () {
+        var t = el.clientWidth + 'x' + el.clientHeight; if (t === ult) return; ult = t;
+        clearTimeout(tm); tm = setTimeout(function () { tabela.apply(null, bl.__tabArgs); }, 120);
+      });
+      bl.__roTab.observe(el);
+    }
     paginar(id, linhasTab.length, porPag, function (a, b) {
-      var h = '<table class="pf-tab"><thead><tr>' + cab.map(function (c, j) { return '<th' + (j === solta ? ' class="pf-solto"' : '') + '>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+      var h = '<table class="pf-tab">' + thead;
       for (var i = a; i < b; i++) h += '<tr>' + linhasTab[i].map(td).join('') + '</tr>';
       for (; i < a + porPag; i++) h += '<tr style="visibility:hidden">' + cab.map(function () { return '<td>&nbsp;<span>&nbsp;</span></td>'; }).join('') + '</tr>';
       set(el, h + '</tbody></table>');

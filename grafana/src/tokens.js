@@ -1,34 +1,7 @@
 /* MONITORAMENTO DE IA — consumo de tokens de LLM por projeto (dados simulados).
    Preços por milhão de tokens são uma TABELA DE EXEMPLO configurável, não preços oficiais. */
 (function () {
-  var MOD = {
-    /* ent/sai = US$ por milhão de tokens — VALORES DE EXEMPLO, ajuste para a sua tabela */
-    OPUS: { nome: 'CLAUDE OPUS', cor: '#9b5cff', peso: .22, ent: 10, sai: 50, lat: 9 },
-    SONNET: { nome: 'CLAUDE SONNET', cor: '#38a5f0', peso: .55, ent: 2, sai: 10, lat: 4.5 },
-    HAIKU: { nome: 'CLAUDE HAIKU', cor: '#22c55e', peso: .23, ent: .5, sai: 2.5, lat: 1.4 }
-  };
-  var PROJ = [
-    ['CHATBOT DE SUPORTE', 'SONNET', 1], ['RESUMO DE DOCUMENTOS', 'HAIKU', .62], ['REVISÃO DE CÓDIGO', 'OPUS', .48], ['CLASSIFICAÇÃO DE E-MAILS', 'HAIKU', .55],
-    ['AGENTE SQL INTERNO', 'SONNET', .41], ['GERADOR DE RELATÓRIOS', 'SONNET', .33], ['TRADUÇÃO DE CONTEÚDO', 'HAIKU', .29], ['PESQUISA JURÍDICA', 'OPUS', .22]
-  ];
-  function uso(ms, mod) { /* tokens por minuto */
-    var m = K.minLocal(ms), d = K.diurno(m, 15);
-    var ks = mod === 'TODOS' ? Object.keys(MOD) : [mod], r = { ent: 0, sai: 0, req: 0, cache: 0 };
-    ks.forEach(function (k) {
-      var b = MOD[k].peso * 52000 * (.08 + .92 * d) * K.v(K.seed(k), ms, .7, 1.3, .35);
-      r.ent += b; r.sai += b * K.v(K.seed(k) + 1, ms, .12, .22, .2); r.req += b / 2600;
-      r.cache += b * K.v(K.seed(k) + 2, ms, .38, .62, .1);
-    });
-    return r;
-  }
-  function custo(ms, mod) {
-    var ks = mod === 'TODOS' ? Object.keys(MOD) : [mod], c = 0;
-    ks.forEach(function (k) { var u = uso(ms, k); c += (u.ent - u.cache * .9) / 1e6 * MOD[k].ent + u.sai / 1e6 * MOD[k].sai; });
-    return c;
-  }
-  function soma(a, b, mod, f) { var s = 0; for (var t = a; t < b; t += 6e5) s += f(t, mod) * 10; return s; }
-  function usd(v) { return 'US$ ' + K.n(v, 2); }
-
+  var _d = DADOS.tokens, MOD = _d.MOD, PROJ = _d.PROJ, uso = _d.uso, custo = _d.custo, soma = _d.soma, usd = _d.usd;
   var D = {
     id: 'tokens', titulo: 'CONSUMO DE TOKENS · IA', sub: 'USO DE LLM POR PROJETO, MODELO E CUSTO ESTIMADO', voltar: true,
     barra: K.chips('mod', 'MODELO', [['TODOS', 'TODOS']].concat(Object.keys(MOD).map(function (k) { return [k, MOD[k].nome]; }))) +
@@ -42,10 +15,18 @@
     ],
     areas: '"uso uso mod" "proj req req"', colunas: '1fr 1fr 1fr', linhas: '1.05fr 1fr',
     blocos: [
-      { id: 'uso', ico: 'atividade', tit: 'CONSUMO NO PERÍODO', sub: 'A CADA 5 MIN · ENTRADA × SAÍDA', ajuda: 'Tokens enviados (entrada) e gerados (saída) a cada 5 minutos. Troque para CUSTO no topo para ver o gasto estimado no mesmo intervalo. A tabela de preços usada é de exemplo e pode ser configurada no código.' },
-      { id: 'mod', ico: 'pizza', tit: 'CUSTO POR MODELO', sub: 'PARTICIPAÇÃO NO GASTO DE HOJE', ajuda: 'Quanto cada modelo representa no custo estimado do dia. Modelos maiores custam mais por token, então pesam mais no gasto mesmo com menos chamadas.' },
-      { id: 'proj', ico: 'grade', tit: 'TOKENS POR PROJETO', sub: 'HOJE · ENTRADA + SAÍDA', ajuda: 'Projetos internos que mais consumiram tokens no dia.' },
-      { id: 'req', ico: 'lista', tit: 'ÚLTIMAS REQUISIÇÕES', sub: 'AMOSTRA EM TEMPO REAL', ajuda: 'Amostra das chamadas mais recentes. Status 200 é sucesso, 429 é limite de taxa atingido e 529 é sobrecarga momentânea (vermelho).' }
+      { id: 'uso', ico: 'atividade', tit: 'CONSUMO NO PERÍODO', sub: 'A CADA 5 MIN · ENTRADA × SAÍDA', ajuda: { txt: 'Tokens enviados e gerados a cada 5 minutos. A tabela de preços usada é de exemplo e pode ser configurada no código.',
+        ler: [['#38a5f0', 'ENTRADA', 'Tokens enviados aos modelos (perguntas e contexto).'], ['#22c55e', 'SAÍDA', 'Tokens gerados pelos modelos (respostas).']],
+        usar: ['Troque GRÁFICO no topo para CUSTO e veja o gasto estimado no mesmo intervalo.', 'Troque o MODELO no topo para ver um modelo só.', 'Passe o mouse para ver os valores de cada intervalo e clique na legenda para esconder uma série.'] } },
+      { id: 'mod', ico: 'pizza', tit: 'CUSTO POR MODELO', sub: 'PARTICIPAÇÃO NO GASTO DE HOJE', ajuda: { txt: 'Quanto cada modelo representa no custo estimado de hoje. Modelos maiores custam mais por token, então pesam mais no gasto mesmo com menos chamadas.',
+        ler: [['#9b5cff', 'FATIA', 'Cada fatia é um modelo; o tamanho é a parte dele no gasto.'], ['#38a5f0', 'LEGENDA', 'Ao lado, cada modelo com a sua porcentagem do gasto.']],
+        usar: ['Passe o mouse em uma fatia para ver o valor.'] } },
+      { id: 'proj', ico: 'grade', tit: 'TOKENS POR PROJETO', sub: 'HOJE · ENTRADA + SAÍDA', ajuda: { txt: 'Projetos internos que mais consumiram tokens hoje, somando entrada e saída.',
+        ler: [['#38a5f0', 'BARRA', 'O tamanho é proporcional ao projeto que mais consumiu.']],
+        usar: ['Passe o mouse em uma barra para ver o número exato.', 'Quando houver mais, use as setas para ver os próximos projetos.'] } },
+      { id: 'req', ico: 'lista', tit: 'ÚLTIMAS REQUISIÇÕES', sub: 'AMOSTRA EM TEMPO REAL', ajuda: { txt: 'Amostra das chamadas mais recentes, com projeto, tokens de entrada e saída, latência, custo e status.',
+        ler: [['#22c55e', '200', 'Sucesso.'], ['#facc15', '429', 'Limite de taxa atingido: chamadas demais em pouco tempo.'], ['#ef4444', '529', 'Sobrecarga momentânea do serviço.']],
+        usar: ['Passe o mouse nas linhas para destacar a requisição.', 'Role a tabela para ver mais chamadas.'] } }
     ],
     rodape: '<span class="p vivo">ATUALIZA A CADA 1 MIN</span><span class="p">PREÇOS: TABELA DE EXEMPLO CONFIGURÁVEL</span><span class="p">DADOS FICTÍCIOS GERADOS NO NAVEGADOR</span>'
   };

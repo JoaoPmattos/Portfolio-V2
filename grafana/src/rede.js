@@ -1,22 +1,6 @@
 /* MONITORAMENTO DE REDE — roteadores e links de uma empresa fictícia (dados simulados) */
 (function () {
-  var SITES = { SP: 'SÃO PAULO', CPS: 'CAMPINAS', RP: 'RIBEIRÃO PRETO', ARQ: 'ARARAQUARA' };
-  var ROT = [
-    ['RTR-CORE-01', 'SP', 'NÚCLEO', 10000], ['RTR-CORE-02', 'SP', 'NÚCLEO', 10000], ['RTR-BORDA-01', 'SP', 'BORDA · OPERADORA A', 5000],
-    ['RTR-BORDA-02', 'SP', 'BORDA · OPERADORA B', 5000], ['RTR-CPS-01', 'CPS', 'FILIAL', 1000], ['SW-CPS-01', 'CPS', 'DISTRIBUIÇÃO', 1000],
-    ['RTR-RP-01', 'RP', 'FILIAL', 1000], ['SW-RP-01', 'RP', 'DISTRIBUIÇÃO', 1000], ['RTR-ARQ-01', 'ARQ', 'FILIAL', 500],
-    ['SW-ARQ-01', 'ARQ', 'DISTRIBUIÇÃO', 500], ['FW-SP-01', 'SP', 'FIREWALL', 10000], ['WLC-SP-01', 'SP', 'WI-FI CONTROLLER', 1000]
-  ].map(function (r) { return { nome: r[0], site: r[1], papel: r[2], cap: r[3], s: K.seed(r[0]) }; });
-  var DEST = [['DATACENTER SP', 4, 9], ['DNS PÚBLICO', 9, 18], ['CDN DE VÍDEO', 12, 26], ['NUVEM US-EAST', 110, 145], ['FILIAL CAMPINAS', 6, 14], ['FILIAL RIBEIRÃO', 11, 22]];
-  var CORES = ['#38a5f0', '#22c55e', '#9b5cff', '#facc15', '#fb923c', '#7dd3fc'];
-
-  function trafego(r, ms) {
-    var d = K.diurno(K.minLocal(ms), 15), u = r.cap * (r.papel.indexOf('BORDA') >= 0 || r.papel === 'NÚCLEO' || r.papel === 'FIREWALL' ? .55 : .42);
-    var dl = u * (.12 + .88 * d) * K.v(r.s, ms, .55, 1, .2), ul = dl * K.v(r.s + 2, ms, .18, .38, .15);
-    return { dl: dl, ul: ul, cpu: K.clamp(K.v(r.s + 4, ms, 8, 55, .3) * (.6 + d * .6), 2, 99), lat: K.v(r.s + 6, ms, 1, 6, .4) };
-  }
-  function down(r, ms) { return r.nome === 'SW-ARQ-01' && Math.floor(K.minLocal(ms) / 40) % 4 === 1; }
-
+  var _d = DADOS.rede, SITES = _d.SITES, ROT = _d.ROT, DEST = _d.DEST, CORES = _d.CORES, trafego = _d.trafego, down = _d.down;
   var D = {
     id: 'rede', titulo: 'MONITORAMENTO DE REDE', sub: 'ROTEADORES, SWITCHES E LINKS · 4 SITES', voltar: true,
     barra: K.chips('site', 'SITE', [['TODOS', 'TODOS']].concat(Object.keys(SITES).map(function (k) { return [k, SITES[k]]; }))) +
@@ -30,10 +14,18 @@
     ],
     areas: '"traf traf rot" "lat top rot"', colunas: '1fr 1fr 1.35fr', linhas: '1.05fr 1fr',
     blocos: [
-      { id: 'traf', ico: 'atividade', tit: 'TRÁFEGO AGREGADO', sub: 'SOMA DOS EQUIPAMENTOS DO SITE · ENTRADA × SAÍDA', ajuda: 'Download (entrada) em verde e upload (saída) em azul, somando as interfaces de uplink dos equipamentos filtrados. Use o seletor de unidade para ver em bits por segundo ou em % da capacidade contratada.' },
-      { id: 'rot', ico: 'roteador', tit: 'EQUIPAMENTOS', sub: 'STATUS, CPU E TRÁFEGO ATUAL', ajuda: 'Inventário dos equipamentos com status em tempo real. Equipamento fora do ar aparece primeiro, com borda vermelha pulsando.' },
-      { id: 'lat', ico: 'relogio', tit: 'LATÊNCIA POR DESTINO', sub: 'PING A CADA 5 MIN', ajuda: 'Tempo de resposta médio até destinos importantes. Destinos fora do país têm latência maior por natureza.' },
-      { id: 'top', ico: 'barras', tit: 'TOP INTERFACES', sub: 'MAIOR OCUPAÇÃO DO LINK', ajuda: 'Interfaces com maior uso em relação à capacidade. Acima de 70% fica amarelo, acima de 90% vermelho.' }
+      { id: 'traf', ico: 'atividade', tit: 'TRÁFEGO AGREGADO', sub: 'SOMA DOS EQUIPAMENTOS DO SITE · ENTRADA × SAÍDA', ajuda: { txt: 'Tráfego somado das interfaces de uplink dos equipamentos do site escolhido, ao longo da janela do painel.',
+        ler: [['#22c55e', 'DOWNLOAD', 'Entrada: o que chega da internet.'], ['#38a5f0', 'UPLOAD', 'Saída: o que é enviado para fora.']],
+        usar: ['Troque a UNIDADE no topo para ver em bits por segundo ou em % da capacidade contratada.', 'Troque o SITE no topo para ver só uma unidade.', 'Passe o mouse para ver o valor de cada horário e clique na legenda para esconder uma série.'] } },
+      { id: 'rot', ico: 'roteador', tit: 'EQUIPAMENTOS', sub: 'STATUS, CPU E TRÁFEGO ATUAL', ajuda: { txt: 'Inventário dos equipamentos de rede com status, CPU e tráfego atual. Equipamento fora do ar aparece primeiro.',
+        ler: [['#22c55e', 'UP', 'Respondendo normalmente.'], ['#ef4444', 'DOWN', 'Fora do ar: borda vermelha pulsando.']],
+        usar: ['Passe o mouse nas linhas para destacar o equipamento.', 'Troque o SITE no topo para filtrar.', 'Role a tabela para ver todos.'] } },
+      { id: 'lat', ico: 'relogio', tit: 'LATÊNCIA POR DESTINO', sub: 'PING A CADA 5 MIN', ajuda: { txt: 'Tempo de resposta médio (ping a cada 5 min) até destinos importantes. Destinos fora do país têm latência maior por natureza.',
+        ler: [['#9b5cff', 'LINHA', 'Cada cor é um destino; quanto mais alto, mais lenta a resposta.'], ['#facc15', 'PICOS', 'Subidas curtas costumam ser congestionamento momentâneo.']],
+        usar: ['Passe o mouse para comparar os destinos no mesmo horário.', 'Clique na legenda para esconder ou mostrar um destino.'] } },
+      { id: 'top', ico: 'barras', tit: 'TOP INTERFACES', sub: 'MAIOR OCUPAÇÃO DO LINK', ajuda: { txt: 'As interfaces com maior uso em relação à capacidade do link, da mais ocupada para a menos ocupada.',
+        ler: [['#22c55e', 'NORMAL', 'Até 70% do link.'], ['#facc15', 'ATENÇÃO', 'Acima de 70%.'], ['#ef4444', 'CRÍTICO', 'Acima de 90%: link saturando.']],
+        usar: ['Passe o mouse em uma barra para ver o valor exato.', 'Quando houver mais, use as setas para ver as próximas interfaces.'] } }
     ],
     rodape: '<span class="p vivo">ATUALIZA A CADA 1 MIN</span><span class="p">ENTRADA EM VERDE · SAÍDA EM AZUL</span><span class="p">DADOS FICTÍCIOS GERADOS NO NAVEGADOR</span>'
   };

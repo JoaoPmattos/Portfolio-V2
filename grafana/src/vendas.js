@@ -1,27 +1,6 @@
 /* MONITORAMENTO DE VENDAS — loja online fictícia (dados simulados) */
 (function () {
-  var CANAIS = { SITE: ['SITE', 1], APP: ['APLICATIVO', .72], MKT: ['MARKETPLACE', .48] };
-  var CATS = [['CALÇADOS', '#38a5f0', 1], ['VESTUÁRIO', '#22c55e', .86], ['ACESSÓRIOS', '#9b5cff', .44], ['ELETRÔNICOS', '#facc15', .38], ['CASA', '#fb923c', .27]];
-  var PROD = [
-    ['TÊNIS CORRIDA AIRFLEX', 'CALÇADOS', 389.9], ['JAQUETA CORTA-VENTO', 'VESTUÁRIO', 279.9], ['FONE BLUETOOTH PRO', 'ELETRÔNICOS', 459], ['MOCHILA URBANA 25L', 'ACESSÓRIOS', 219.9],
-    ['CAMISETA DRY BASIC', 'VESTUÁRIO', 79.9], ['TÊNIS CASUAL COURT', 'CALÇADOS', 299.9], ['SMARTWATCH FIT 2', 'ELETRÔNICOS', 699], ['GARRAFA TÉRMICA 1L', 'CASA', 119.9],
-    ['BONÉ ABA CURVA', 'ACESSÓRIOS', 89.9], ['MOLETOM CAPUZ', 'VESTUÁRIO', 199.9], ['LUMINÁRIA LED MESA', 'CASA', 149.9], ['CHINELO SLIDE', 'CALÇADOS', 69.9]
-  ];
-  var UFS = ['SP', 'SP', 'SP', 'MG', 'RJ', 'PR', 'RS', 'SC', 'BA', 'GO', 'DF', 'PE'];
-  var NOMES = ['ANA L.', 'BRUNO S.', 'CARLA M.', 'DIEGO R.', 'ELISA T.', 'FÁBIO C.', 'GABRIELA P.', 'HEITOR A.', 'ÍRIS N.', 'JÚLIO F.', 'LARA V.', 'MATEUS O.', 'NINA B.', 'OTÁVIO G.', 'PAULA D.', 'RAFAEL K.'];
-
-  /* pedidos por minuto (perfil de e-commerce: pico 20-21h, vale de madrugada) */
-  function ritmo(ms, canal) {
-    var m = K.minLocal(ms), d = K.diurno(m, 20.5) * .75 + K.diurno(m, 12.5) * .35;
-    var mult = canal === 'TODOS' ? 2.2 : CANAIS[canal][1];
-    return 1.9 * d * mult * K.v(K.seed(canal) + 3, ms, .8, 1.2, .35);
-  }
-  function hojeAte(ms, canal, dia) { /* receita acumulada do dia até ms, em blocos de 10 min */
-    var ini = new Date(ms); ini.setHours(0, 0, 0, 0); var t0 = +ini - (dia || 0) * 864e5, fim = ms - (dia || 0) * 864e5, s = 0, p = 0;
-    for (var t = t0; t < fim; t += 6e5) { var q = ritmo(t, canal) * 10; p += q; s += q * K.v(91, t, 180, 260, .5); }
-    return { pedidos: p, receita: s };
-  }
-
+  var _d = DADOS.vendas, CANAIS = _d.CANAIS, CATS = _d.CATS, PROD = _d.PROD, UFS = _d.UFS, NOMES = _d.NOMES, ritmo = _d.ritmo, hojeAte = _d.hojeAte;
   var D = {
     id: 'vendas', titulo: 'MONITORAMENTO DE VENDAS', sub: 'LOJA ONLINE · SITE, APLICATIVO E MARKETPLACE', voltar: true,
     barra: K.chips('canal', 'CANAL', [['TODOS', 'TODOS']].concat(Object.keys(CANAIS).map(function (k) { return [k, CANAIS[k][0]]; }))) +
@@ -35,10 +14,18 @@
     ],
     areas: '"fat fat cat" "top ped ped"', colunas: '1fr 1fr 1fr', linhas: '1.05fr 1fr',
     blocos: [
-      { id: 'fat', ico: 'barras', tit: 'FATURAMENTO POR HORA', sub: 'HOJE × PERÍODO DE COMPARAÇÃO', ajuda: 'Receita de cada hora do dia. A barra azul é hoje e a roxa é o mesmo horário no período de comparação escolhido no topo (ontem ou 7 dias atrás). Horas que ainda não chegaram ficam vazias.' },
-      { id: 'cat', ico: 'pizza', tit: 'VENDAS POR CATEGORIA', sub: 'PARTICIPAÇÃO NA RECEITA DE HOJE', ajuda: 'Divisão da receita do dia entre as categorias da loja. Passe o mouse na rosca para ver o valor.' },
-      { id: 'top', ico: 'pacote', tit: 'PRODUTOS MAIS VENDIDOS', sub: 'UNIDADES HOJE', ajuda: 'Ranking dos produtos por unidades vendidas hoje, no canal filtrado.' },
-      { id: 'ped', ico: 'lista', tit: 'ÚLTIMOS PEDIDOS', sub: 'TEMPO REAL', ajuda: 'Pedidos mais recentes. Status: PAGO (aprovado), AGUARDANDO (boleto/pix pendente) e RECUSADO (pagamento negado). Vermelho só para recusado.' }
+      { id: 'fat', ico: 'barras', tit: 'FATURAMENTO POR HORA', sub: 'HOJE × PERÍODO DE COMPARAÇÃO', ajuda: { txt: 'Receita de cada hora do dia comparada com o mesmo horário do período escolhido no topo. Horas que ainda não chegaram ficam vazias.',
+        ler: [['#38a5f0', 'HOJE', 'Barra azul: receita de hoje naquela hora.'], ['#9b5cff', 'COMPARAÇÃO', 'Barra roxa: ontem ou a semana passada no mesmo horário.']],
+        usar: ['Troque COMPARAR COM no topo entre ontem e a semana passada.', 'Troque o CANAL no topo para ver só um canal de venda.', 'Passe o mouse em uma hora para ver os dois valores lado a lado.'] } },
+      { id: 'cat', ico: 'pizza', tit: 'VENDAS POR CATEGORIA', sub: 'PARTICIPAÇÃO NA RECEITA DE HOJE', ajuda: { txt: 'Divisão da receita de hoje entre as categorias da loja. Mostra de onde vem o dinheiro do dia e qual categoria puxa as vendas.',
+        ler: [['#38a5f0', 'FATIA', 'Cada fatia é uma categoria; quanto maior, mais ela pesa na receita.'], ['#9b5cff', 'LEGENDA', 'Ao lado, cada categoria com a sua porcentagem.']],
+        usar: ['Passe o mouse em uma fatia para ver o valor em reais e a participação.', 'Troque o CANAL no topo para ver a divisão de um canal só.'] } },
+      { id: 'top', ico: 'pacote', tit: 'PRODUTOS MAIS VENDIDOS', sub: 'UNIDADES HOJE', ajuda: { txt: 'Ranking dos produtos por unidades vendidas hoje, no canal filtrado no topo.',
+        ler: [['#38a5f0', 'BARRA', 'O tamanho é proporcional ao mais vendido do dia.']],
+        usar: ['Passe o mouse em uma barra para ver o número exato.', 'Quando houver mais, use as setas para ver os próximos produtos.', 'Troque o CANAL no topo para filtrar.'] } },
+      { id: 'ped', ico: 'lista', tit: 'ÚLTIMOS PEDIDOS', sub: 'TEMPO REAL', ajuda: { txt: 'Pedidos mais recentes, com cliente, itens, valor, hora e status do pagamento.',
+        ler: [['#22c55e', 'PAGO', 'Pagamento aprovado.'], ['#facc15', 'AGUARDANDO', 'Boleto ou Pix ainda pendente.'], ['#ef4444', 'RECUSADO', 'Pagamento negado. Único caso em vermelho.']],
+        usar: ['Passe o mouse nas linhas para destacar o pedido.', 'Role a tabela para ver mais pedidos.'] } }
     ],
     rodape: '<span class="p vivo">ATUALIZA A CADA 1 MIN</span><span class="p">VALORES EM REAIS (R$)</span><span class="p">LOJA E DADOS FICTÍCIOS</span>'
   };

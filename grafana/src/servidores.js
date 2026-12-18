@@ -1,28 +1,6 @@
 /* MONITORAMENTO DE SERVIDORES — infraestrutura fictícia (dados simulados) */
 (function () {
-  var AMB = { PRD: 'PRODUÇÃO', HML: 'HOMOLOGAÇÃO', DB: 'BANCO DE DADOS', K8S: 'KUBERNETES' };
-  var HOSTS = [
-    ['web-01', 'PRD', 'NGINX · FRONT', 8], ['web-02', 'PRD', 'NGINX · FRONT', 8], ['web-03', 'PRD', 'NGINX · FRONT', 8],
-    ['api-01', 'PRD', 'NODE · API REST', 16], ['api-02', 'PRD', 'NODE · API REST', 16], ['api-03', 'PRD', 'NODE · API REST', 16],
-    ['cache-01', 'PRD', 'REDIS', 4], ['fila-01', 'PRD', 'RABBITMQ', 4],
-    ['db-01', 'DB', 'POSTGRESQL · PRIMÁRIO', 32], ['db-02', 'DB', 'POSTGRESQL · RÉPLICA', 32], ['db-03', 'DB', 'MONGODB', 16],
-    ['k8s-01', 'K8S', 'WORKER NODE', 16], ['k8s-02', 'K8S', 'WORKER NODE', 16], ['k8s-03', 'K8S', 'WORKER NODE', 16], ['k8s-04', 'K8S', 'WORKER NODE', 16],
-    ['backup-01', 'DB', 'BACKUP · STORAGE', 8], ['monitor-01', 'PRD', 'PROMETHEUS', 8],
-    ['hml-web-01', 'HML', 'NGINX · FRONT', 4], ['hml-api-01', 'HML', 'NODE · API REST', 4], ['hml-db-01', 'HML', 'POSTGRESQL', 8]
-  ].map(function (h, i) {
-    return { nome: h[0], amb: h[1], papel: h[2], vcpu: h[3], ip: '10.20.' + (h[1] === 'HML' ? 30 : h[1] === 'DB' ? 12 : h[1] === 'K8S' ? 16 : 10) + '.' + (11 + i), s: K.seed(h[0]) };
-  });
-
-  function metr(h, ms) {
-    var m = K.diurno(K.minLocal(ms), 15), base = h.amb === 'HML' ? .35 : 1;
-    var cpu = K.clamp(K.v(h.s, ms, 8, 62, .25) * (.45 + .75 * m) * base + (h.nome === 'api-02' ? 26 : 0), 2, 99);
-    var mem = K.clamp(K.v(h.s + 3, ms, 42, 78, .08) + (h.amb === 'DB' ? 12 : 0), 5, 97);
-    var disco = K.clamp(38 + (h.s % 47) + K.v(h.s + 9, ms, 0, 3, 0) + (h.nome === 'backup-01' ? 6 : 0), 10, 96);
-    var io = K.clamp(K.v(h.s + 5, ms, .4, 7, .35) * (h.amb === 'DB' ? 2.2 : 1), 0, 40);
-    return { cpu: cpu, mem: mem, disco: disco, io: io };
-  }
-  function online(h, ms) { return !(h.nome === 'hml-db-01' && Math.floor(K.minLocal(ms) / 50) % 3 === 0); }
-
+  var _d = DADOS.srv, AMB = _d.AMB, HOSTS = _d.HOSTS, metr = _d.metr, online = _d.online;
   var D = {
     id: 'servidores', titulo: 'MONITORAMENTO DE SERVIDORES', sub: 'INFRAESTRUTURA · 20 HOSTS · 4 AMBIENTES', voltar: '/d/pf-menu',
     barra: '<div class="pf-chips"><span class="pf-rot">AMBIENTE</span>' +
@@ -37,10 +15,18 @@
     ],
     areas: '"uso uso hosts" "prob disco hosts"', colunas: '1fr 1fr 1.45fr', linhas: '1.05fr 1fr',
     blocos: [
-      { id: 'uso', ico: 'atividade', tit: 'USO MÉDIO DOS RECURSOS', sub: 'MÉDIA DOS HOSTS FILTRADOS · JANELA DO PAINEL', ajuda: 'Média de CPU, memória e I/O wait dos hosts do ambiente selecionado. Passe o mouse para ver o valor de cada ponto e clique nas pílulas da legenda para esconder ou mostrar uma série.' },
-      { id: 'hosts', ico: 'servidor', tit: 'HOSTS', sub: 'CLIQUE EM UM HOST PARA VER O DETALHE', ajuda: 'Cada cartão é um servidor. As barras mudam de cor nos limiares: amarelo a partir de 70% e vermelho a partir de 88%. A linha mostra a CPU nas últimas horas.' },
-      { id: 'prob', ico: 'alerta', tit: 'PROBLEMAS EM ABERTO', sub: 'GERADOS PELOS LIMIARES', ajuda: 'Lista de alertas abertos, do mais grave para o mais leve. Vermelho só aparece para severidade crítica.' },
-      { id: 'disco', ico: 'disco', tit: 'CAPACIDADE DE DISCO', sub: 'SISTEMAS DE ARQUIVOS MAIS CHEIOS', ajuda: 'Ocupação do volume principal de cada host, do mais cheio para o mais vazio.' }
+      { id: 'uso', ico: 'atividade', tit: 'USO MÉDIO DOS RECURSOS', sub: 'MÉDIA DOS HOSTS FILTRADOS · JANELA DO PAINEL', ajuda: { txt: 'Média de CPU, memória e I/O wait dos hosts do ambiente escolhido no topo, ao longo da janela do painel. Serve para ver se o ambiente inteiro está mais carregado do que o normal.',
+        ler: [['#38a5f0', 'CPU', 'Quanto do processador está ocupado, em média.'], ['#9b5cff', 'MEMÓRIA', 'RAM em uso, em média entre os hosts.'], ['#facc15', 'I/O WAIT', 'Tempo que a CPU passa esperando o disco. Se sobe, o disco está lento.']],
+        usar: ['Passe o mouse no gráfico para ver o valor de cada série naquele horário.', 'Clique nas pílulas da legenda para esconder ou mostrar uma série.', 'Troque o AMBIENTE no topo para filtrar os hosts.'] } },
+      { id: 'hosts', ico: 'servidor', tit: 'HOSTS', sub: 'CLIQUE EM UM HOST PARA VER O DETALHE', ajuda: { txt: 'Cada cartão é um servidor, com barras de uso que mudam de cor nos limiares e uma linha com a CPU das últimas horas.',
+        ler: [['#22c55e', 'NORMAL', 'Abaixo de 70% de uso.'], ['#facc15', 'ATENÇÃO', 'De 70% a 88%: vale acompanhar.'], ['#ef4444', 'CRÍTICO', 'A partir de 88%: precisa de ação.']],
+        usar: ['Clique em um cartão para abrir o detalhe do host, com o histórico de CPU, memória e I/O.', 'Use ORDENAR HOSTS no topo para ordenar por CPU, memória ou nome.', 'Quando houver mais hosts, use as setas para passar as páginas.'] } },
+      { id: 'prob', ico: 'alerta', tit: 'PROBLEMAS EM ABERTO', sub: 'GERADOS PELOS LIMIARES', ajuda: { txt: 'Alertas abertos agora, gerados quando um host passa dos limiares. Do mais grave para o mais leve, com há quanto tempo está aberto.',
+        ler: [['#ef4444', 'CRÍTICO', 'Parada ou risco imediato. Único caso em vermelho.'], ['#fb923c', 'ALTO', 'Impacto provável se não for tratado.'], ['#facc15', 'MÉDIO', 'Degradação, ainda sem impacto.'], ['#38a5f0', 'AVISO', 'Informativo, só para acompanhar.']],
+        usar: ['Passe o mouse nas linhas para destacar o alerta.', 'Role a tabela quando houver mais alertas do que cabem.'] } },
+      { id: 'disco', ico: 'disco', tit: 'CAPACIDADE DE DISCO', sub: 'SISTEMAS DE ARQUIVOS MAIS CHEIOS', ajuda: { txt: 'Ocupação do volume principal de cada host, do mais cheio para o mais vazio, com o espaço usado e o total em GB.',
+        ler: [['#22c55e', 'TRANQUILO', 'Abaixo de 80% ocupado.'], ['#facc15', 'ATENÇÃO', 'De 80% a 90%: planejar limpeza ou aumento.'], ['#ef4444', 'CRÍTICO', 'A partir de 90%: risco de o disco encher.']],
+        usar: ['Passe o mouse em uma barra para ver o valor exato.', 'Quando houver mais, use as setas para ver os próximos hosts.'] } }
     ],
     rodape: '<span class="p vivo">ATUALIZA A CADA 1 MIN</span><span class="p">LIMIARES: ATENÇÃO 70% · CRÍTICO 88%</span><span class="p">DADOS FICTÍCIOS GERADOS NO NAVEGADOR</span>',
     aoMontar: function () {
@@ -87,23 +73,8 @@
     var on = at.filter(function (a) { return a.on; });
     function media(k, arr) { arr = arr || on; return arr.reduce(function (s, a) { return s + a[k]; }, 0) / (arr.length || 1); }
 
-    /* problemas */
-    var probs = [];
-    at.forEach(function (a) {
-      var h = a.h, dur = 3 + (h.s % 170);
-      if (!a.on) probs.push([4, h, 'HOST INACESSÍVEL (PING SEM RESPOSTA)', 2 + (Math.floor(K.minLocal(agora)) % 50)]);
-      else {
-        if (a.cpu >= 88) probs.push([4, h, 'CPU ACIMA DE 88% (' + K.n(a.cpu) + '%)', dur % 40 + 4]);
-        else if (a.cpu >= 70) probs.push([2, h, 'CPU ACIMA DE 70% (' + K.n(a.cpu) + '%)', dur % 30 + 2]);
-        if (a.mem >= 88) probs.push([3, h, 'MEMÓRIA ACIMA DE 88% (' + K.n(a.mem) + '%)', dur]);
-        else if (a.mem >= 80) probs.push([1, h, 'MEMÓRIA ACIMA DE 80%', dur]);
-        if (a.disco >= 88) probs.push([3, h, 'DISCO / COM ' + K.n(a.disco) + '% DE USO', dur * 3]);
-        else if (a.disco >= 80) probs.push([1, h, 'DISCO / ACIMA DE 80%', dur * 2]);
-      }
-    });
-    if (amb === 'TODOS' || amb === 'DB') probs.push([2, HOSTS[9], 'ATRASO DE REPLICAÇÃO > 5 S', 14]);
-    if (amb === 'TODOS' || amb === 'PRD') probs.push([1, HOSTS[6], 'CERTIFICADO TLS VENCE EM 12 DIAS', 1440 * 3]);
-    probs.sort(function (a, b) { return b[0] - a[0] || a[3] - b[3]; });
+    /* problemas (regras em DADOS.srv.problemas, as mesmas que o MENU usa) */
+    var probs = _d.problemas(at, amb, agora);
     var SEV = { 4: ['CRÍTICO', '#ef4444'], 3: ['ALTO', '#fb923c'], 2: ['MÉDIO', '#facc15'], 1: ['AVISO', '#38a5f0'] };
 
     var maxD = at.slice().sort(function (a, b) { return b.disco - a.disco; })[0];
