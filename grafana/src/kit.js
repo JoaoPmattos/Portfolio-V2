@@ -439,9 +439,15 @@ var K = (function () {
   /* ---------- tabela paginada ---------- */
   function tabela(id, cab, linhasTab, porPag) {
     var el = corpo(id);
+    /* só a coluna de texto mais longo quebra linha; as outras (status, host, números) ficam inteiras */
+    var media = cab.map(function (_, j) {
+      return linhasTab.reduce(function (s, l) { return s + String(l[j]).replace(/<[^>]*>/g, '').length; }, 0) / (linhasTab.length || 1);
+    });
+    var solta = media.indexOf(Math.max.apply(null, media));
+    function td(c, j) { return '<td' + (j === solta ? ' class="pf-solto"' : '') + '>' + c + '</td>'; }
     paginar(id, linhasTab.length, porPag, function (a, b) {
-      var h = '<table class="pf-tab"><thead><tr>' + cab.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
-      for (var i = a; i < b; i++) h += '<tr>' + linhasTab[i].map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+      var h = '<table class="pf-tab"><thead><tr>' + cab.map(function (c, j) { return '<th' + (j === solta ? ' class="pf-solto"' : '') + '>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+      for (var i = a; i < b; i++) h += '<tr>' + linhasTab[i].map(td).join('') + '</tr>';
       for (; i < a + porPag; i++) h += '<tr style="visibility:hidden">' + cab.map(function () { return '<td>&nbsp;<span>&nbsp;</span></td>'; }).join('') + '</tr>';
       set(el, h + '</tbody></table>');
     });
