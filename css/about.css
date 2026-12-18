@@ -234,6 +234,58 @@ body.light-theme .avatar-initials {
 }
 
 /* =========================================================
+   HABILIDADES E FORMAÇÃO
+   ========================================================= */
+.skills {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.skill-title {
+    font-family: "Poppins", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.chips li {
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    background: var(--glass-bg);
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.chips li:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.chips-idiomas {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.experience-card + .experience-card {
+    margin-top: 1.5rem;
+}
+
+/* =========================================================
    RESPONSIVIDADE
    ========================================================= */
 @media screen and (max-width: 56.25em) {

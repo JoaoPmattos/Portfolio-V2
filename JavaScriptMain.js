@@ -11,6 +11,34 @@ const body = document.body;
 const themeIcon = document.getElementById("theme-icon");
 const darkModeBtn = document.querySelector(".darkmode");
 
+// --- BOTÕES FLUTUANTES (todas as páginas) ---
+// Criados aqui, antes da leitura dos textos .lang-en/.lang-pt,
+// para que os rótulos também troquem de idioma.
+const floatBox = document.createElement("div");
+floatBox.className = "floating-buttons";
+floatBox.innerHTML = `
+    <button type="button" class="float-btn float-top" aria-label="Voltar ao topo">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="float-tip"><span class="lang-en">Back to top</span><span class="lang-pt" style="display: none;">Voltar ao topo</span></span>
+    </button>
+    <a class="float-btn float-linkedin" href="https://www.linkedin.com/in/joaopmattosdev/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <img src="./icons/linkedin.svg" alt="" width="26" height="26">
+        <span class="float-tip">LinkedIn</span>
+    </a>
+    <a class="float-btn float-whatsapp" href="https://wa.me/5516997639135" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <img src="./icons/whatsapp-branco.svg" alt="" width="30" height="30">
+        <span class="float-tip">WhatsApp</span>
+    </a>`;
+body.appendChild(floatBox);
+
+const floatTop = floatBox.querySelector(".float-top");
+floatTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+function toggleFloatTop() {
+    floatTop.classList.toggle("is-visible", window.scrollY > 400);
+}
+window.addEventListener("scroll", toggleFloatTop, { passive: true });
+toggleFloatTop();
+
 const langBtn = document.getElementById("lang-text");
 const langToggleDiv = document.querySelector(".language-toggle");
 const enTexts = document.querySelectorAll(".lang-en");
@@ -59,6 +87,7 @@ function applyLanguage(lang) {
     langBtn.textContent = isPt ? "EN" : "BR";
     enTexts.forEach(el => el.style.display = isPt ? "none" : "");
     ptTexts.forEach(el => el.style.display = isPt ? "" : "none");
+    floatTop.setAttribute("aria-label", isPt ? "Voltar ao topo" : "Back to top");
 }
 
 function initializeLanguage() {

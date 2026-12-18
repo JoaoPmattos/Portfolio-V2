@@ -773,3 +773,121 @@ body.light-theme .footer-social img {
         text-align: center;
     }
 }
+
+/* =========================================================
+   BOTÕES FLUTUANTES (WhatsApp, LinkedIn, voltar ao topo)
+   ========================================================= */
+.floating-buttons {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 900;
+}
+
+.float-btn {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    box-shadow: 0 0.6rem 1.5rem rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s, opacity 0.35s, visibility 0.35s;
+}
+
+.float-btn:hover,
+.float-btn:focus-visible {
+    transform: scale(1.1) translateY(-3px);
+    filter: brightness(1.08);
+}
+
+.float-btn img { display: block; }
+
+.float-top {
+    background: var(--accent);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.75rem);
+}
+
+.float-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.float-top.is-visible:hover,
+.float-top.is-visible:focus-visible {
+    transform: scale(1.1) translateY(-3px);
+}
+
+.float-linkedin { background: #0A66C2; }
+.float-linkedin img { filter: brightness(0) invert(1); }
+
+.float-whatsapp { background: #25D366; --pulse: rgba(37, 211, 102, 0.55); }
+.float-linkedin { --pulse: rgba(10, 102, 194, 0.6); }
+.float-top { --pulse: rgba(255, 92, 92, 0.55); }
+
+.float-whatsapp,
+.float-linkedin,
+.float-top.is-visible {
+    animation: float-pulse 2.2s infinite;
+}
+.float-linkedin { animation-delay: 0.35s; }
+.float-top.is-visible { animation-delay: 0.7s; }
+.float-btn:hover { animation-play-state: paused; }
+.float-whatsapp img { width: 30px; height: 30px; }
+
+@keyframes float-pulse {
+    0% { box-shadow: 0 0 0 0 var(--pulse); }
+    70% { box-shadow: 0 0 0 14px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* dica ao passar o mouse */
+.float-tip {
+    position: absolute;
+    right: calc(100% + 0.6rem);
+    top: 50%;
+    transform: translate(0.4rem, -50%);
+    padding: 0.35rem 0.7rem;
+    border-radius: 0.5rem;
+    background: rgba(15, 15, 20, 0.92);
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+.float-btn:hover .float-tip,
+.float-btn:focus-visible .float-tip {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+
+@media (min-width: 48em) {
+    .floating-buttons { right: 1.75rem; bottom: 1.75rem; }
+    .float-btn { width: 56px; height: 56px; }
+}
+
+@media (hover: none) {
+    .float-tip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .float-btn,
+    .float-top.is-visible { animation: none; }
+    .float-btn { transition: opacity 0.2s; }
+}
